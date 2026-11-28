@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>복습 · Lessons 51–55</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;--teal:#0d9488;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  h2 .tag{font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:2px 9px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:210px;text-align:center;}
+  input.tiny{width:64px;text-align:center;font-size:17px;}
+  input.wide{width:300px;text-align:center;}
+  input.midw{width:200px;text-align:center;}
+  input.xwide{width:360px;text-align:center;}
+  @media(max-width:560px){input.wide,input.xwide{width:100%;}}
+  .hint{font-size:12.5px;color:var(--muted);margin-left:4px;}
+  h2 .tag.hot{background:var(--no);}
+  section.hot{border-color:#fecaca;background:#fffafa;}
+  .wrongx{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 3px;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head{border-color:#ccc;break-inside:avoid;}}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:14px;line-height:1.95;}
+  table.vv{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px;}
+  table.vv th,table.vv td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  table.vv th{background:#f3f4f6;}
+  .subh{font-size:14.5px;font-weight:700;margin:16px 0 4px;}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>복습 · Lessons 51–55 <span class="sub">Review · 단어 섞어서</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <a href="index.html" style="display:inline-block;margin-bottom:8px;color:var(--accent);text-decoration:none;font-size:13.5px">← 수업 홈</a>
+  <div class="head">
+    <h2>복습 목표 <span class="en">What we practice</span></h2>
+    <p class="lead">평가시험 51–55와 51~55과 숙제를 반영한 복습이에요. 점수만 나오고 자유작문은 없어요. 한 번에 다 안 해도 돼요. 답은 저장돼요.</p>
+    <div class="note">
+      L51 <b>-게 되다</b> · L52 <b>-(으)ㄹ지도 몰라요</b> · L53 <b>-(으)ㄹ 필요가 있어요/없어요</b> · L54 <b>-는 반면에</b> · L55 <b>-(으)려면</b><br>
+      ✎ 띄어쓰기도 정확히 채점해요!
+    </div>
+    <div class="note" style="background:#fff1f2;color:#7f1d1d">
+      🔴 <b>집중 (평가시험 51–55 결과)</b>: 문법 25개는 <b>혼자 다 맞았어요!</b> 🎉 단어(보기 고르기)와 숙제에서 고친 말은 선생님과 같이 푼 게 많았어요. 그래서 이번 복습은 시험 단어 20개 + <b>정보</b>를 <b>모든 문제에 섞어</b> 넣었어요. 단어 문제만이 아니라 문법·짝·고쳐 쓰기 문장에도 계속 나와요. 그리고 <b>-(으)ㄹ지도 몰라요</b>의 뜻(확실하지 않아요), <b>에/에서</b>, 붙여 쓰는 동사(연습해야 · 말했어요)도 다시 봐요.
+      <span class="en">(🇬🇧 You did all 25 grammar items on your own. Many word and fix-the-sentence items needed help, so the 21 test words are mixed into every part of this review, not just the word section. Also: what -(으)ㄹ지도 몰라요 really means, 에 vs 에서, and verbs written as one word.)</span>
+    </div>
+  </div>
+
+  <section class="hot">
+    <h2><span class="tag hot">A</span> 단어 ① · 보기에서 고르기 <span class="en">L51–55 words, mixed</span></h2>
+    <p class="lead">보기에서 알맞은 말을 골라 <b>그대로</b> 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="exbox">보기: <b>책임</b> · <b>지쳤어요</b> · <b>출처</b> · <b>정확한</b> · <b>대신</b> · <b>흉내</b> · <b>능력</b> · <b>장점</b> · <b>개인 정보</b> · <b>가짜</b> · <b>적응하는</b></div>
+    <div id="sA"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">B</span> 단어 ② · 보기에서 고르기 <span class="en">L51–55 words, mixed</span></h2>
+    <p class="lead">보기에서 알맞은 말을 골라 <b>그대로</b> 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="exbox">보기: <b>일자리</b> · <b>경험</b> · <b>평생</b> · <b>정보</b> · <b>구별하기</b> · <b>미래</b> · <b>의존하면</b> · <b>허락</b> · <b>공감해</b> · <b>능력</b> · <b>비밀번호</b> · <b>자율 주행차</b></div>
+    <div id="sB"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">C</span> 뜻 고르기 <span class="en">Which meaning? · 영어로 쓰세요</span></h2>
+    <p class="lead">[ ] 안의 영어 중 맞는 뜻을 골라 <b>그대로</b> 쓰세요.</p>
+    <div id="sC"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">D</span> 헷갈리는 짝 <span class="en">숨다/숨기다 · 깨우다/깨어 있다 · 널다/넣다 · 모르다 · 모든/모두 · 아무 …나 · -는지</span></h2>
+    <p class="lead">시험에서 도움받은 고쳐 쓰기와 같은 짝이에요. [ ] 안에서 골라 쓰세요.</p>
+    <p class="lead"><b>숨다</b> = 내가 숨어요 · <b>숨기다</b> = 물건을 숨겨요 (모이다/모으다와 같은 짝) · <b>깨우다</b> = 다른 사람을 깨워요 · <b>깨어 있다</b> = 안 자고 있어요 · <b>넣다</b> = 안에 넣어요 · <b>널다</b> = 빨래를 밖에 널어요 · <b>알다</b>의 반대는 <b>모르다</b>(못 알아요 ✗)</p>
+    <p class="lead">🇬🇧 숨다 = hide (yourself), 숨기다 = hide (something). 깨우다 = wake someone up, 깨어 있다 = be awake. 넣다 = put in, 널다 = hang out (laundry). "Don't know" = 몰라요. 모든 + noun (모든 사람), 모두 + verb (모두 써요).</p>
+    <div id="sD"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">E</span> -(으)ㄹ지도 몰라요는 무슨 뜻? <span class="en">Might = not sure</span></h2>
+    <p class="lead"><b>-(으)ㄹ지도 몰라요</b> = 그럴 수도 있어요. 하지만 <b>확실하지 않아요</b>. "할 수 없어요"가 아니에요! (L52)</p>
+    <p class="lead">🇬🇧 -(으)ㄹ지도 몰라요 means "might": possible, but not certain. It does not mean "can't".</p>
+    <div id="sE"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">F</span> 시험에서 고친 말 <span class="en">에/에서 · 붙여 쓰기 · 점은 …다는 거예요</span></h2>
+    <p class="lead">평가시험 읽기·작문에서 고친 말과 같은 실수예요. 틀린 곳을 고쳐서 <b>문장 전체</b>를 다시 쓰세요.</p>
+    <p class="lead">🇬🇧 Searching/seeing happens <i>on</i> the internet → 에서. 연습하다·말하다 are one word → 연습해야, 말했어요. 장점은/단점은 … ends with -다는 거예요.</p>
+    <div id="sF"></div>
+  </section>
+
+  <section>
+    <h2><span class="tag">L51</span> 인공지능이 바꾼 하루 <span class="en">-게 되다</span></h2>
+    <div id="s51"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L52</span> 인공지능은 생각할 수 있을까? <span class="en">-(으)ㄹ지도 몰라요</span></h2>
+    <div id="s52"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L53</span> 인공지능, 어디까지 괜찮을까? <span class="en">-(으)ㄹ 필요가 있어요/없어요</span></h2>
+    <div id="s53"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L54</span> 인공지능 vs 사람 <span class="en">-는 반면에</span></h2>
+    <div id="s54"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L55</span> 10년 후, 인공지능과 사는 미래 <span class="en">-(으)려면</span></h2>
+    <div id="s55"></div>
+  </section>
+
+  <footer>복습 · Lessons 51–55 · 평가시험 51–55와 숙제에서 · 단어 섞어서</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.?!]+$/,""); } // 띄어쓰기 정확 채점 · 영어는 대소문자 무시
+
+const SA=[ // 보기 ① [힌트, 앞, 정답, 뒤]
+  ['source','이 뉴스는 ','출처',' 가 확실하지 않아요.'],
+  ['strength','제 일의 ','장점',' 은 사람들을 많이 만나는 거예요.'],
+  ['instead of','회의에 못 가서 동료가 제 ','대신',' 발표했어요.'],
+  ['fake','이 그림은 진짜 피카소 그림이 아니에요. ','가짜',' 예요.'],
+  ['adapt','새 회사에 ','적응하는',' 데 3개월이 걸렸어요.'],
+  ['worn out','오늘은 회의가 다섯 개나 있어서 정말 ','지쳤어요',' .'],
+  ['imitate','우리 아빠는 제 동생 목소리를 잘 ','흉내',' 내요.'],
+  ['accurate','인공지능은 계산이 ','정확한',' 반면에 가끔 이상한 답을 해요.'],
+  ['responsibility','그 일은 제 ','책임',' 이에요. 제가 할게요.'],
+  ['personal information','이 웹사이트는 이름하고 전화번호 같은 ','개인 정보',' 를 물어봐요.']
+];
+const SB=[ // 보기 ② [힌트, 앞, 정답, 뒤]
+  ['ability','이 일에서는 혼자 판단하는 ','능력',' 이 중요해요.'],
+  ['permission','사진을 인터넷에 올리기 전에 친구한테 ','허락',' 을 받았어요.'],
+  ['password','이 은행 앱은 ','비밀번호',' 가 숫자 여섯 개예요.'],
+  ['whole life','할머니는 ','평생',' 한 동네에서 사셨어요.'],
+  ['tell apart','쌍둥이라서 누가 언니인지 ','구별하기',' 어려워요.'],
+  ['empathize','엄마는 제 고민에 항상 ','공감해',' 주세요.'],
+  ['experience','이 일은 처음이라서 아직 ','경험',' 이 없어요.'],
+  ['self-driving car','운전하는 사람이 없는 ','자율 주행차',' 를 타 봤어요?'],
+  ['rely on','지도 앱에 너무 ','의존하면',' 길을 기억 못 하게 돼요.'],
+  ['information','인터넷에서 ','정보',' 를 찾을 때는 출처를 확인해요.'],
+  ['job','공장에 로봇이 들어와서 ','일자리',' 가 줄었어요.']
+];
+const SC=[ // 뜻 고르기 [선택지, 앞, 정답(영어), 뒤]
+  ['to protect / to rely on','의존하다 = ','to rely on',''],
+  ['source / answer','출처 = ','source',''],
+  ['to invite / to imitate','흉내 내다 = ','to imitate',''],
+  ['to tell apart / to put together','구별하다 = ','to tell apart',''],
+  ['promise / permission','허락 = ','permission',''],
+  ['responsibility / rule','책임 = ','responsibility',''],
+  ['to argue / to empathize','공감하다 = ','to empathize',''],
+  ['to be worn out / to be excited','지치다 = ','to be worn out',''],
+  ['to forget / to adapt','적응하다 = ','to adapt',''],
+  ['whole life / every day','평생 = ','whole life','']
+];
+const SD=[ // 짝 [선택지, 앞, 정답, 뒤]
+  ['숨었어요 / 숨겼어요 · 물건을','비밀번호를 쓴 종이를 서랍에 ','숨겼어요',' .'],
+  ['숨었어요 / 숨겼어요 · 고양이가','고양이가 침대 밑에 ','숨었어요',' .'],
+  ['깨웠어요 / 깨어 있었어요 · 엄마가 저를','너무 지쳐서 일찍 잤는데 아침에 엄마가 저를 ','깨웠어요',' .'],
+  ['깨운 / 깨어 있는 · 안 자는','할머니는 ','깨어 있는',' 시간에 항상 책을 읽으세요.'],
+  ['널어요 / 넣어요 · 안에','개인 정보가 있는 서류는 서랍에 ','넣어요',' .'],
+  ['널어요 / 넣어요 · 밖에서 말려요','날씨가 좋아서 빨래를 밖에 ','널어요',' .'],
+  ['몰라요 / 못 알아요','그 정보의 출처는 저도 잘 ','몰라요',' .'],
+  ['아는 / 안 · 지금','할머니는 경험이 많아서 많이 ','아는',' 반면에 스마트폰은 잘 모르세요.'],
+  ['모든 / 모두 · 명사 앞','','모든',' 사람이 자율 주행차를 믿지는 않아요.'],
+  ['모든 / 모두 · 동사 앞','우리 팀은 ','모두',' 인공지능을 써요.'],
+  ['아무 때나 / 아무 때','궁금한 게 있으면 ','아무 때나',' 물어보세요.'],
+  ['맞는지 / 맞은지','이 정보가 ','맞는지',' 출처를 확인해요.']
+];
+const SE=[ // -ㄹ지도 몰라요 뜻 [선택지, 앞, 정답, 뒤]
+  ['확실해요 / 확실하지 않아요','"어쩌면 인공지능이 우리 일자리를 대신할지도 몰라요." → ','확실하지 않아요',''],
+  ['확실해요 / 확실하지 않아요','"내일 회의는 3시에 시작해요." → ','확실해요',''],
+  ['확실해요 / 확실하지 않아요','"그 사진은 가짜일지도 몰라요." → ','확실하지 않아요',''],
+  ['수 없어요 / 수도 있어요','"인공지능이 도면을 혼자 검토할지도 몰라요." = 인공지능이 도면을 혼자 검토할 ','수도 있어요',' .'],
+  ['있을 수도 있어요 / 없어요','"인공지능은 마음이 있을지도 몰라요." = 인공지능은 마음이 ','있을 수도 있어요',' .'],
+  ['확실해요 / 확실하지 않아요','"동료가 어제 늦게까지 일해서 지쳤을지도 몰라요." → ','확실하지 않아요','']
+];
+const SF=[ // 고쳐 쓰기 [틀린 문장, 정답]
+  ['인공지능은 인터넷에 정보를 검색해요','인공지능은 인터넷에서 정보를 검색해요'],
+  ['SNS에 가짜 뉴스를 봤어요','SNS에서 가짜 뉴스를 봤어요'],
+  ['새 일에 적응하려면 매일 연습 해야 해요','새 일에 적응하려면 매일 연습해야 해요'],
+  ['팀장님이 그 일은 제 책임이라고 말 했어요','팀장님이 그 일은 제 책임이라고 말했어요'],
+  ['중요한 결정은 제가 직접에 할 거예요','중요한 결정은 제가 직접 할 거예요'],
+  ['인공지능의 단점은 가끔 틀려요','인공지능의 단점은 가끔 틀린다는 거예요'],
+  ['자율 주행차의 장점은 운전하지 않아도 돼요','자율 주행차의 장점은 운전하지 않아도 된다는 거예요'],
+  ['이 일을 잘하려면 경험이 많아야돼요','이 일을 잘하려면 경험이 많아야 돼요|이 일을 잘하려면 경험이 많아야 해요'],
+  ['인공지능은 정보를 빨리 찾는 반면에 정보가 틀릴수도 있어요','인공지능은 정보를 빨리 찾는 반면에 정보가 틀릴 수도 있어요']
+];
+const S51=[
+  ['적응하다 · 과거','처음에는 힘들었는데 이제 새 일에 ','적응하게 됐어요|적응하게 되었어요',' .'],
+  ['의존하다 · 과거','요즘 번역기에 너무 ','의존하게 됐어요|의존하게 되었어요',' .'],
+  ['믿다 · 안 · 과거','가짜 뉴스를 본 후에 인터넷 정보를 ','안 믿게 됐어요|안 믿게 되었어요|믿지 않게 됐어요|믿지 않게 되었어요',' .']
+];
+const S52=[
+  ['가짜 · 명사','이 사진은 ','가짜일지도 몰라요',' .'],
+  ['지치다 · 과거','어제 늦게까지 일해서 동료가 ','지쳤을지도 몰라요',' .'],
+  ['줄어들다','10년 후에는 일자리가 ','줄어들지도 몰라요',' .']
+];
+const S53=[
+  ['받다','사진을 올릴 때는 허락을 ','받을 필요가 있어요',' .'],
+  ['확인하다','인터넷 정보는 출처를 ','확인할 필요가 있어요',' .'],
+  ['걱정하다 · 없어요 · 과거','결과가 좋아서 ','걱정할 필요가 없었어요',' .']
+];
+const S54=[
+  ['정확하다 · 형용사','계산기는 ','정확한 반면에',' 창의적이지 않아요.'],
+  ['많다 · 형용사','할머니는 경험이 ','많은 반면에',' 컴퓨터는 잘 모르세요.'],
+  ['공감하다 · 동사','사람은 다른 사람의 감정에 잘 ','공감하는 반면에',' 인공지능은 아직 잘 못해요.']
+];
+const S55=[
+  ['적응하다','새 기술에 ','적응하려면',' 계속 배워야 해요.'],
+  ['만들다 · ㄹ 받침','좋은 비밀번호를 ','만들려면',' 숫자하고 글자를 섞어야 해요.'],
+  ['듣다 · ㄷ 불규칙','동료의 의견을 잘 ','들으려면',' 끝까지 기다려야 해요.']
+];
+
+function el(id){return document.getElementById(id);}
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+function renderFill(arr, cid, kp){
+  arr.forEach((r,i)=>el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+     <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${r[2]}" data-k="${kp}${i}">
+     <span class="ko">${r[3]}</span><span class="fb" id="fb_${kp}${i}"></span></div></div>`));
+}
+function renderFix(arr, cid, kp, cls){
+  arr.forEach((r,i)=>el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko"><span class="wrongx">✗ ${r[0]}</span> →</span>
+     ${IN} class="ans ${cls||'wide'}" data-type="exact" data-ans="${r[1]}" data-k="${kp}${i}">
+     <span class="fb" id="fb_${kp}${i}"></span></div></div>`));
+}
+function renderWord(arr, cid, kp){
+  arr.forEach((r,i)=>el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${r[0]} →</span>
+     ${IN} class="ans midw" data-type="exact" data-ans="${r[1]}" data-k="${kp}${i}">
+     <span class="fb" id="fb_${kp}${i}"></span></div></div>`));
+}
+function renderPar(arr, cid, kp){
+  arr.forEach((r,i)=>el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${r[0]}${IN} class="ans tiny" data-type="exact" data-ans="${r[1]}" data-k="${kp}${i}">${r[2]}</span>
+     <span class="fb" id="fb_${kp}${i}"></span></div></div>`));
+}
+renderFill(SA,"sA","fa");
+renderFill(SB,"sB","fb");
+renderFill(SC,"sC","fc");
+renderFill(SD,"sD","fd");
+renderFill(SE,"sE","fe");
+renderFix(SF,"sF","ff","xwide");
+renderFill(S51,"s51","a");
+renderFill(S52,"s52","b");
+renderFill(S53,"s53","c");
+renderFill(S54,"s54","d");
+renderFill(S55,"s55","e");
+
+const KEY="review14_5155_v1";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; localStorage.setItem(KEY,JSON.stringify(store));
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function updateScore(){
+  let done=0,ok=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function resetAll(){
+  if(!confirm("복습 답을 모두 지울까요?")) return;
+  localStorage.removeItem(KEY); for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+document.addEventListener("input",e=>{ if(e.target.dataset.k) check(e.target); });
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+updateScore();
+</script>
+</body>
+</html>
