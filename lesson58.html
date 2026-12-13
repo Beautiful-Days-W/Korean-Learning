@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 58 · 엄마와 형의 조언</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  .series{background:#fdf6e9;border:1px solid #f3dcb3;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#5c4a1e;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:18px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  .note .en{font-size:12px;color:var(--muted);font-weight:500;font-style:italic;margin-left:4px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .rule{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:8px 0;line-height:1.85;}
+  .rule b{color:var(--accent);}
+  .rule .ex{color:var(--ok);font-weight:600;}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0 2px;font-size:14px;line-height:1.9;}
+  .warnbox{background:var(--warm-soft);border:1px solid #fed7aa;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13.5px;}
+  table.vocab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;}
+  table.vocab th,table.vocab td{border:1px solid var(--line);padding:7px 9px;text-align:left;}
+  table.vocab th{background:#f3f4f6;}
+  table.conj{border-collapse:collapse;font-size:14px;margin:6px 0 2px;width:100%;}
+  table.conj th,table.conj td{border:1px solid var(--line);padding:6px 9px;text-align:center;}
+  table.conj th{background:#f3f4f6;font-weight:700;}
+  table.conj td.k{color:var(--ok);font-weight:600;}
+  table.cmp{border-collapse:collapse;font-size:14px;margin:8px 0 2px;width:100%;}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  table.cmp th{background:#f3f4f6;}
+  table.cmp th.a{color:var(--warm);} table.cmp th.b{color:var(--accent);}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:220px;text-align:center;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  .hintbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;}
+  .model{display:none;font-size:13.5px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-top:6px;}
+  .model.show{display:block;}
+  .big{background:#fffdf5;border:2px solid #fed7aa;}
+  .subh{font-size:14px;font-weight:700;color:var(--accent);border-left:3px solid var(--accent);padding-left:9px;margin:18px 0 8px;}
+  .dlg{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .turn{display:flex;gap:10px;padding:5px 0;font-size:15px;line-height:1.6;}
+  .turn .who{flex:0 0 84px;font-weight:700;font-size:12.5px;padding-top:3px;color:var(--accent);}
+  .turn.b .who{color:var(--warm);}
+  .turn .say b{color:var(--ok);}
+  .wrong{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 2px;}
+  .teacher{background:var(--warm-soft);border:1px solid #fed7aa;border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .teacher h2{color:var(--warm);}
+  .teacher h3{font-size:14px;border-left:3px solid var(--warm);color:var(--warm);padding-left:9px;margin:16px 0 6px;}
+  .teacher ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head,.teacher{border-color:#ccc;break-inside:avoid;}}
+  .ladder td:first-child{white-space:nowrap;}
+  .say .rs{color:var(--muted);font-size:13px;}
+  .formula{margin:8px 0 10px;padding:12px 14px;border:2px solid var(--accent);border-radius:10px;background:#f8fafc;text-align:center;font-size:19px;font-weight:700;}
+  .formula .minus{color:var(--warm);} .formula .plus{color:var(--ok);}
+  .formula .sub{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px;}
+  .muted{color:var(--muted);font-size:12px;}
+  .stephead{font-weight:700;font-size:15px;color:var(--accent);margin:18px 0 6px;padding-top:12px;border-top:1px dashed var(--line);}
+  .rule .stephead:first-child{margin-top:2px;padding-top:0;border-top:none;}
+  .plain{margin:8px 0 2px;font-size:14.5px;line-height:1.8;}
+  table.cmp td.k b{color:var(--ok);}
+  .goal{margin:2px 0 10px;}
+  .goal:last-child{margin-bottom:0;}
+  .goal .gt{font-weight:700;color:#1f2937;}
+  .goal .gex{margin:3px 0 0 18px;color:#334155;}
+  .survey .q{margin:12px 0;}
+  .survey .qt{font-weight:700;font-size:15px;}
+  .survey textarea{width:100%;min-height:60px;font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;line-height:1.7;margin-top:4px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;cursor:pointer;}
+  .chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+  .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0;}
+  .pc{background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;}
+  .pc .pe{font-size:28px;line-height:1.2;margin-bottom:4px;}
+  .wordbox{background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:14px;margin:6px 0 10px;color:#334155;}
+  .wordbox b{color:var(--accent);}
+  .pc .ptxt{background:#f8fafc;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14.5px;line-height:1.7;color:#1f2937;}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>Lesson 58 · 가족 이야기 ③ 엄마와 형이 해 준 조언 <span class="sub">아무리 -아/어도</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <h2>학습 목표 <span class="en">Goals</span></h2>
+    <p class="lead">"어떻게 해도 결과는 같아요"를 말하고, 가족처럼 <b>조언</b>해요: "<b>아무리 찾아도</b> 열쇠가 없어요." · "<b>아무리 바빠도</b> 밥은 챙겨 먹어."</p>
+    <div class="note">
+      <div class="goal"><div class="gt">1. 아무리 -아/어도 = no matter how ~</div>
+        <div class="gex"><b>아무리 전화해도</b> 형이 안 받아요.</div></div>
+      <div class="goal"><div class="gt">2. 만드는 법: 해요체에서 요 → 도</div>
+        <div class="gex">바빠요 → <b>바빠도</b> · 먹어요 → <b>먹어도</b> · 들어요 → <b>들어도</b></div></div>
+      <div class="goal"><div class="gt">3. 조언할 때: 아무리 -아/어도 + -아/어야 돼 / -지 마</div>
+        <div class="gex">아무리 힘들어도 <b>포기하지 마</b>.</div></div>
+      <div class="goal"><div class="gt">4. 시제는 문장 끝에서 + "아무리 그래도"</div>
+        <div class="gex">아무리 찾아도 <b>없었어요</b>. · <b>아무리 그래도</b> 그건 아니야.</div></div>
+    </div>
+    <div class="series">
+      👨‍👩‍👧 <b>가족 이야기 시리즈</b>: 특강 반말 → ① 어린 시절 기억(-던) → ② 엄마의 어린 시절, 형과 나(-(으)ㄹ 수밖에 없었어요) → <b>③ 엄마와 형이 해 준 조언(아무리 -아/어도, 오늘)</b> → ④ 우리 집 연말 습관(-는 대신) → ⑤ 올해 알게 된 것(-다는 걸 알게 됐어요) → 평가시험12 → 복습15
+    </div>
+  </div>
+
+  <section>
+    <h2>0. 미니 복습 <span class="en">Quick review · L57 숙제</span></h2>
+    <p class="lead">지난 숙제(엄마한테 물어본 이야기)에서 고친 말이에요. [ ] 안의 힌트를 보고 쓰세요.</p>
+    <div id="review"></div>
+  </section>
+
+  <section>
+    <h2>1. 원리 <span class="en">How it works (아무리 -아/어도)</span></h2>
+    <div class="rule">
+      <div class="stephead">STEP 1 · 뜻: 아무리 ~해도, 결과는 똑같아요</div>
+      <table class="cmp">
+        <tr><th style="width:44%" class="b">아무리 -아/어도</th><th class="a">결과 (안 바뀌어요)</th></tr>
+        <tr><td class="k"><b>아무리 찾아도</b></td><td class="k">열쇠가 없어요.</td></tr>
+        <tr><td class="k">형한테 <b>아무리 전화해도</b></td><td class="k">안 받아요.</td></tr>
+        <tr><td class="k"><b>아무리 생각해도</b></td><td class="k">좀 이상해요.</td></tr>
+      </table>
+      <p class="plain">🇬🇧 아무리 -아/어도 = "no matter how (much) …". 아무리 찾아도 없어요 = No matter how hard I look, it's not there.</p>
+
+      <div class="stephead">STEP 2 · 만드는 법: 해요체에서 요 → 도</div>
+      <div class="formula">바빠<span class="minus">요</span> → 바빠<span class="plus">도</span><div class="sub">해도 돼요(L13)의 '해도'와 같은 모양이에요</div></div>
+      <p class="plain">찾아요 → <b>찾아도</b> · 먹어요 → <b>먹어도</b> · 해요 → <b>해도</b> · 들어요 → <b>들어도</b> (듣다) · 더워요 → <b>더워도</b> (덥다)</p>
+      <p class="plain">🇬🇧 Take the 해요 form and change 요 to 도. Irregular verbs are already done for you: 들어요 → 들어도, 더워요 → 더워도.</p>
+
+      <div class="stephead">STEP 3 · 조언할 때 자주 쓰는 짝</div>
+      <table class="cmp">
+        <tr><th style="width:40%">아무리 -아/어도</th><th>조언</th></tr>
+        <tr><td class="k"><b>아무리 바빠도</b></td><td class="k">밥은 챙겨 먹<b>어야 돼</b>.</td></tr>
+        <tr><td class="k"><b>아무리 힘들어도</b></td><td class="k">포기하<b>지 마</b>.</td></tr>
+        <tr><td class="k"><b>아무리 피곤해도</b></td><td class="k">운동은 꾸준히 하<b>세요</b>.</td></tr>
+      </table>
+      <p class="plain">🇬🇧 Mom-style advice: "Even when you're busy, eat." The second part is often -아/어야 돼, -지 마, or -(으)세요. 밥<b>은</b> · 운동<b>은</b>: 은/는 means "at least this one thing".</p>
+
+      <div class="stephead">STEP 4 · 알아 두면 좋은 것 두 가지</div>
+      <div class="warnbox">① <b>시제(tense)는 문장 끝에서</b> 바꿔요: 아무리 찾아도 없<b>었어요</b>. · 아무리 전화해도 안 받<b>았어요</b>.</div>
+      <div class="warnbox">② <b>아무리 그래도</b> = "그래도 (그건 좀…)": 일이 많은 건 알아. <b>아무리 그래도</b> 밥은 먹어야지.</div>
+      <p class="plain">🇬🇧 ① Like L57, the tense usually goes at the end. ② 아무리 그래도 = "Even so / Still…", very common when you push back a little.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 조언 · 생활 어휘 <span class="en">Advice words (10)</span></h2>
+    <p class="lead">가족이 조언할 때 자주 쓰는 말이에요. 앞에서 본 단어(<b>공감하다 · 지치다 · 실력 · 꾸준히 · 후회하다 · 의존하다 · 위로하다</b>)도 다시 나와요.</p>
+    <div id="vlist"></div>
+  </section>
+
+  <section>
+    <h2>3. 아무리 -아/어도 만들기 <span class="en">Make the form · 입력 즉시 채점</span></h2>
+    <p class="lead">[ ] 안의 말을 <b>-아/어도</b>로 바꿔 쓰세요. 해요체에서 요 → 도!</p>
+    <div id="adv"></div>
+  </section>
+
+  <section>
+    <h2>4. 문장 채우기 <span class="en">Complete the sentences</span></h2>
+    <p class="lead">[ ] 안의 힌트를 보고 빈칸을 채우세요. 아래 <b>보기</b>에서 골라 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="wordbox">보기: <b>소용없어요</b> · <b>조언</b> · <b>끝까지</b> · <b>챙기세요</b> · <b>아껴</b> · <b>잔소리</b> · <b>포기</b> · <b>무리하지</b> · <b>서둘러</b></div>
+    <div id="exp"></div>
+  </section>
+
+  <section class="big">
+    <h2>5. 🏠 실전 대화 — 엄마와 형의 조언 <span class="en">Advice at home</span></h2>
+    <p class="lead">선생님과 <b>역할을 나눠 소리 내어</b> 읽어요. 엄마한테는 <b>해요체</b>, 형하고는 <b>반말</b>이에요. 그다음 대본을 덮고 <b>내가 들은 조언</b>으로 바꿔서 말해 봐요.</p>
+
+    <div class="subh">장면 ① 밤 9시 · 퇴근하고 집에서 엄마와</div>
+    <div class="dlg">
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">왜 이렇게 늦었어? 저녁은 먹었어?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">아니요. 오늘 검토할 도면이 많아서 못 먹었어요.</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say"><b>아무리 바빠도</b> 밥은 챙겨 먹어야지.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">알아요. 그런데 <b>아무리 빨리 해도</b> 일이 안 끝나요. 좀 지쳤어요.</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">처음에는 다 그래. 너무 무리하지 마. <b>아무리 일이 많아도</b> 잠은 충분히 자야 돼.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">엄마도 처음 일하실 때 힘드셨어요?</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">그럼. 나도 실수 많이 했어. 그래도 포기하지 않고 꾸준히 하니까 실력이 늘더라.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">엄마 말 들으니까 위로가 돼요.</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">자, 국 데워 줄게. 얼른 먹어.</span></div>
+    </div>
+
+    <div class="subh">장면 ② 주말 · 거실에서 형이랑</div>
+    <div class="dlg">
+      <div class="turn"><span class="who">🙂 나</span><span class="say">형, 내 주식이 계속 떨어져. <b>아무리 기다려도</b> 안 올라.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">나도 그런 적 있어. 그래도 <b>아무리 불안해도</b> 급하게 팔지 마.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">그냥 지금 다 팔까? 인터넷에서는 다 팔라고 하던데.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say"><b>아무리 그래도</b> 인터넷 정보에만 의존하지 마. 다 맞는 말은 아니야.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">형은 주식 살 때 어떻게 해?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">나는 돈을 아껴서 조금씩 사. <b>아무리 좋아 보여도</b> 한 번에 다 안 사.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">알았어. 잔소리 같지만 맞는 말이네.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">잔소리 아니고 조언이야! 나중에 후회하지 말고.</span></div>
+    </div>
+    <p class="lead" style="font-size:13px;color:var(--muted)">🇬🇧 챙겨 먹다 = to make sure to eat · 먹어야지 = you should eat (mom's soft "-아/어야지") · 늘더라 = I found it improved (L33 -더라고요의 반말) · 위로가 되다 = to be comforting (위로하다, L49) · 팔라고 하던데 = they say to sell · 좋아 보여도 = even if it looks good</p>
+
+    <div class="subh">빈칸 채우기</div>
+    <p class="lead">대화를 떠올리며, <b>대화에 나온 형태 그대로</b> 채우세요.</p>
+    <div id="dlgblank"></div>
+  </section>
+
+  <section>
+    <h2>6. 숙제 · 기억에 남는 조언 <span class="en">Homework · advice I remember</span></h2>
+    <p class="lead">엄마나 형이 해 준 조언 중에 <b>기억에 남는 말</b>을 써 보세요. (생각이 안 나면 지금 물어봐도 돼요!) 5~6문장.</p>
+    <ul style="font-size:14.5px;margin:6px 0 4px;padding-left:20px;line-height:1.9">
+      <li><b>아무리 -아/어도</b> 2번 (조언 1번 + 내 경험 1번)</li>
+      <li>그 조언이 왜 기억에 남는지 1문장</li>
+      <li>(선택) 내가 다른 사람에게 해 주고 싶은 조언 1문장</li>
+    </ul>
+    <button class="hintbtn" onclick="toggleModel('fm')">예시 보기</button>
+    <div class="model" id="fm">예: 엄마는 항상 "아무리 바빠도 밥은 챙겨 먹어."라고 하세요. 처음에는 잔소리 같았어요. 그런데 회사에서 일이 많을 때 점심을 안 먹으면 정말 힘들었어요. 아무리 일이 많아도 밥을 먹어야 일을 잘할 수 있다는 걸 알았어요. 그래서 그 말이 기억에 남아요. 저도 친구한테 "무리하지 마."라고 말해 주고 싶어요.</div>
+    <div class="subh">여기에 쓰고 바로 제출하세요</div>
+    <textarea id="hwtext" style="width:100%;min-height:96px;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;line-height:1.7" placeholder="엄마는 항상 &quot;…&quot;라고 하세요. …"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" style="background:var(--accent);color:#fff;border:none;font-weight:700;font-size:14px;padding:9px 16px" onclick="submitHw58()">✅ 제출하기</button>
+      <span id="hwmsg" style="font-size:13.5px;font-weight:600"></span>
+    </div>
+    <p class="lead" style="font-size:12.5px;color:var(--muted)">제출 후 <b>첨삭</b>은 <a href="숙제.html" style="color:var(--accent);font-weight:600">숙제 페이지</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <div class="teacher">
+    <h2>👩‍🏫 선생님 카드 <span class="en">말하기 중심 · 선생님은 짧게, 학습자가 길게</span></h2>
+
+    <h3>① 원리 설명하기 (5분): 질문으로 진행해요</h3>
+    <p class="lead">원리 STEP 1~4를 차례로 보면서, 선생님이 묻고 학습자가 답해요.</p>
+    <ul>
+      <li><b>STEP 1</b> · "열쇠를 찾고 있어요. 10분 동안 찾았는데 없어요. 뭐라고 해요?" → <b>아무리 찾아도</b> 없어요</li>
+      <li><b>STEP 2</b> · "바빠요? 먹어요? 들어요? 더워요?" → 바빠도 · 먹어도 · 들어도 · 더워도 (요 → 도)</li>
+      <li><b>STEP 3</b> · "엄마가 자주 하시는 조언 있어요? 아무리로 바꿔 볼까요?" → 아무리 바빠도 …</li>
+      <li><b>STEP 4</b> · "어제 형한테 계속 전화했어요. 그런데?" → 아무리 전화해도 안 받았어요</li>
+    </ul>
+
+    <h3>② 고민 상담 카드 (10분)</h3>
+    <p class="lead">선생님이 고민을 말하면, 학습자가 <b>상담해 주는 사람</b>이 되어 조언해요. 카드를 하나씩 골라요. 공감 한마디 → <b>아무리 -아/어도</b> 조언 → 이유, 3문장 이상!</p>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🎵</div><b>클라리넷</b><div class="ptxt">"어려운 곡을 아무리 연습해도 잘 안 돼요. 그만둘까요?"</div></div>
+      <div class="pc"><div class="pe">🌱</div><b>정원</b><div class="ptxt">"물을 아무리 줘도 꽃이 자꾸 죽어요."</div></div>
+      <div class="pc"><div class="pe">💼</div><b>회사</b><div class="ptxt">"일이 너무 많아서 점심을 못 먹어요."</div></div>
+      <div class="pc"><div class="pe">⚾</div><b>응원하는 팀</b><div class="ptxt">"아무리 응원해도 블루제이스가 계속 져요. 이제 안 볼까요?"</div></div>
+    </div>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🎤</div><b>학습자 카드 · 말할 때 쓰는 말</b><br>· "힘드시겠어요. / 그 마음 알아요." (공감)<br>· "아무리 <b>-아/어도</b> …지 마세요 / …아/어야 돼요."<br>· "왜냐하면 …거든요."<br>· "아무리 그래도 …"</div>
+      <div class="pc"><div class="pe">👩‍🏫</div><b>선생님 카드 · 되묻기</b> <button class="hintbtn" onclick="toggleModel('tcard')">🔒 선생님만 보기</button><div class="model" id="tcard" style="color:var(--ink);background:#fff;border-color:#fed7aa">① "그래도 너무 힘들면요?" → 아무리 힘들어도 …<br>② "그럼 어떻게 해야 돼요? 구체적으로요." (방법 하나 더)<br>③ "본인도 그런 적 있어요?" (클라리넷·정원·블루제이스 — 학습자 경험으로 길게)<br>④ 마지막: "엄마나 형이 해 준 조언 중에 기억나는 말 있어요?" (숙제 준비)<br><span style="color:var(--muted)">학습자가 "아무리"만 말하고 -아/어도를 빼면 "아무리 바빠…?" 하고 끝을 기다려 줘요.</span></div></div>
+    </div>
+
+    <p class="lead">다음: <b>Lesson 59 · 우리 집 연말·생일 습관(-는 대신)</b>. 이번 숙제(기억에 남는 조언)도 미니 복습에 써요.</p>
+    <p class="lead" style="color:var(--warm)">수업 말하기 목표(대본 없이): ② 고민 상담에서 <b>아무리 -아/어도 2번 이상</b>, 공감 + 조언 + 이유 3문장.<br>숙제는 6번 섹션(기억에 남는 조언 5~6문장) → 제출.</p>
+  </div>
+
+  <footer>Lesson 58 / 가족 이야기 ③ 엄마와 형이 해 준 조언 · 아무리 -아/어도 · 가족 이야기 시리즈 ③</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); } // 띄어쓰기 정확 채점
+
+const VOCAB=[ // [예문, 영어]
+  ['회사 선배한테 <b>조언</b>을 구했어요. 선배가 제 고민에 공감해 줬어요.','조언 = advice · 조언을 구하다 = to ask for advice · 공감하다 (L54)'],
+  ['엄마는 "일찍 자!" 하고 매일 <b>잔소리</b>를 해요.','잔소리 = nagging'],
+  ['아무리 바빠도 건강은 <b>챙겨야</b> 돼요.','챙기다 = to take care of, make sure to (eat, bring) · 챙겨 먹다 = make sure to eat'],
+  ['너무 지쳤으면 오늘은 <b>무리하지</b> 마.','무리하다 = to overdo it, push too hard · 지치다 (L54)'],
+  ['아무리 어려워도 <b>포기하지</b> 마세요. 실력은 천천히 늘어요.','포기하다 = to give up · 실력 (L46)'],
+  ['꾸준히 하면 <b>끝까지</b> 할 수 있어요.','끝까지 = to the end · 꾸준히 (L46)'],
+  ['아무리 <b>화가 나도</b> 말은 조심해야 돼요.','화가 나다 = to get angry · 화가 나도 = even if you\'re angry'],
+  ['이미 끝났어요. 지금 후회해도 <b>소용없어요</b>.','소용없다 = it\'s no use · 후회하다 (L48)'],
+  ['용돈을 <b>아껴서</b> 게임을 샀어요.','아끼다 = to save, use sparingly'],
+  ['<b>서두르지</b> 마. 천천히 해도 괜찮아.','서두르다 = to hurry, rush (서둘러요)']
+];
+const REVIEW=[ // [힌트, 앞, 정답(|), 뒤]
+  ['안 + 오다 + -(으)면 · 띄어쓰기','한 시간 뒤에도 친구가 ','안 오면',' 메모를 남겼대요.'],
+  ['the next day · 띄어쓰기','','다음 날|다음 날에',' 도서관에서 만나기로 했대요.'],
+  ['memo · e → ㅔ','친구한테 ','메모','를 남겼어요.'],
+  ['bulletin board + 붙이다 앞 조사','메모를 써서 ','게시판에',' 붙였대요.'],
+  ['era, days (L56)','그때는 스마트 시계가 없었던 ','시절','이었어요.']
+];
+const ADV=[ // [힌트, 앞, 정답(|), 뒤]
+  ['바쁘다','아무리 ','바빠도',' 밥은 꼭 먹어.'],
+  ['찾다','아무리 ','찾아도',' 열쇠가 없어요.'],
+  ['전화하다','형한테 아무리 ','전화해도',' 안 받아요.'],
+  ['피곤하다','아무리 ','피곤해도',' 운동은 꾸준히 해야 돼요.'],
+  ['먹다','아무리 ','먹어도',' 배가 고파요.'],
+  ['듣다 · 들어요','아무리 ','들어도',' 무슨 말인지 모르겠어요.'],
+  ['덥다 · 더워요','아무리 ','더워도',' 에어컨을 너무 세게 틀지 마.'],
+  ['생각하다','아무리 ','생각해도',' 좀 이상해요.'],
+  ['힘들다','아무리 ','힘들어도',' 포기하지 마세요.'],
+  ['화가 나다','아무리 ','화가 나도',' 말은 조심해야 돼.']
+];
+const EXP=[ // [앞, 정답(|), 뒤, 힌트]
+  ['회사 선배한테 ','조언','을 구했어요.','advice · 보기에서'],
+  ['엄마가 매일 "일찍 자!" 하고 ','잔소리','를 해요.','nagging · 보기에서'],
+  ['바빠도 건강은 꼭 ','챙기세요','.','take care of · 보기에서'],
+  ['감기에 걸렸으면 오늘은 ','무리하지',' 마세요.','overdo it · 보기에서'],
+  ['아무리 힘들어도 ','포기','하지 마.','give up · 보기에서'],
+  ['영화가 좀 지루했지만 ','끝까지',' 봤어요.','to the end · 보기에서'],
+  ['버스는 벌써 떠났어요. 지금 뛰어가도 ','소용없어요','.','it\'s no use · 보기에서'],
+  ['용돈을 ','아껴',' 써야 돼.','use sparingly · 보기에서']
+];
+const DLG=[ // 실전 대화 [앞, 정답, 뒤, 힌트]
+  ['아무리 ','바빠도',' 밥은 챙겨 먹어야지.','바쁘다'],
+  ['그런데 아무리 빨리 ','해도',' 일이 안 끝나요.','하다'],
+  ['아무리 일이 ','많아도',' 잠은 충분히 자야 돼.','많다'],
+  ['아무리 ','기다려도',' 안 올라.','기다리다'],
+  ['그래도 아무리 ','불안해도',' 급하게 팔지 마.','불안하다'],
+  ['아무리 좋아 ','보여도',' 한 번에 다 안 사.','보이다'],
+  ['아무리 ','그래도',' 인터넷 정보에만 의존하지 마.','"even so"']
+];
+function el(id){return document.getElementById(id);}
+VOCAB.forEach((p,i)=>el("vlist").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="ko"><span class="num">${i+1}.</span> ${p[0]}</div><div class="lbl" style="margin-left:22px">${p[1]}</div></div>`));
+
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+REVIEW.forEach((r,i)=>el("review").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+   <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${r[2]}" data-k="rv${i}">
+   <span class="ko">${r[3]}</span><span class="fb" id="fb_rv${i}"></span></div></div>`));
+ADV.forEach((a,i)=>el("adv").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${a[0]}]</span>
+   <span class="ko">${a[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${a[2]}" data-k="a${i}">
+   <span class="ko">${a[3]}</span><span class="fb" id="fb_a${i}"></span></div></div>`));
+EXP.forEach((e,i)=>el("exp").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${e[0]}</span>
+   ${IN} class="ans mid" data-type="exact" data-ans="${e[1]}" data-k="e${i}">
+   <span class="ko">${e[2]}</span><span class="lbl">[${e[3]}]</span><span class="fb" id="fb_e${i}"></span></div></div>`));
+DLG.forEach((d,i)=>el("dlgblank").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${d[0]}</span>
+   ${IN} class="ans mid" data-type="exact" data-ans="${d[1]}" data-k="d${i}">
+   <span class="ko">${d[2]}</span><span class="lbl">[${d[3]}]</span><span class="fb" id="fb_d${i}"></span></div></div>`));
+
+const KEY="lesson58_family_amuri";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; localStorage.setItem(KEY,JSON.stringify(store));
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function updateScore(){
+  let done=0,ok=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function toggleModel(id){ document.getElementById(id).classList.toggle("show"); }
+async function submitHw58(){
+  const ta=el("hwtext"), msg=el("hwmsg");
+  const t=ta.value.trim();
+  if(!t){ msg.textContent="내용을 적어 주세요."; msg.style.color="#dc2626"; return; }
+  msg.textContent="제출 중…"; msg.style.color="#6b7280";
+  try{
+    const res=await fetch("https://korean.songfamily.work/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ kind:"homework", title:"Lesson 58 · 가족 이야기 ③ 숙제", learner_name:null,
+        payload:{ lesson:"Lesson 58 · 가족 이야기 ③ 엄마와 형이 해 준 조언(아무리 -아/어도)", text:t } })});
+    if(res.ok){ msg.textContent="✅ 제출됐어요! 첨삭은 숙제 페이지에서 볼 수 있어요."; msg.style.color="#0d9488"; ta.value=""; delete store.hw; localStorage.setItem(KEY,JSON.stringify(store)); }
+    else { msg.textContent="제출 실패: "+res.status; msg.style.color="#dc2626"; }
+  }catch(e){ msg.textContent="오류: "+e; msg.style.color="#dc2626"; }
+}
+function resetAll(){
+  if(!confirm("연습 답을 모두 지울까요?")) return;
+  localStorage.removeItem(KEY); for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+document.addEventListener("input",e=>{
+  if(e.target.dataset.k) check(e.target);
+  else if(e.target.id==="hwtext"){ store.hw=e.target.value; localStorage.setItem(KEY,JSON.stringify(store)); }
+});
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+if(store.hw) el("hwtext").value=store.hw; // 숙제 임시 저장 복원
+updateScore();
+</script>
+</body>
+</html>

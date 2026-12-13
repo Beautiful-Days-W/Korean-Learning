@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문법 특강 · 반말 (형이랑 말하기)</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  .series{background:#fdf6e9;border:1px solid #f3dcb3;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#5c4a1e;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:18px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  .note .en{font-size:12px;color:var(--muted);font-weight:500;font-style:italic;margin-left:4px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .rule{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:8px 0;line-height:1.85;}
+  .rule b{color:var(--accent);}
+  .rule .ex{color:var(--ok);font-weight:600;}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0 2px;font-size:14px;line-height:1.9;}
+  .warnbox{background:var(--warm-soft);border:1px solid #fed7aa;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13.5px;}
+  table.vocab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;}
+  table.vocab th,table.vocab td{border:1px solid var(--line);padding:7px 9px;text-align:left;}
+  table.vocab th{background:#f3f4f6;}
+  table.conj{border-collapse:collapse;font-size:14px;margin:6px 0 2px;width:100%;}
+  table.conj th,table.conj td{border:1px solid var(--line);padding:6px 9px;text-align:center;}
+  table.conj th{background:#f3f4f6;font-weight:700;}
+  table.conj td.k{color:var(--ok);font-weight:600;}
+  table.cmp{border-collapse:collapse;font-size:14px;margin:8px 0 2px;width:100%;}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  table.cmp th{background:#f3f4f6;}
+  table.cmp th.a{color:var(--warm);} table.cmp th.b{color:var(--accent);}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:220px;text-align:center;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  .hintbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;}
+  .model{display:none;font-size:13.5px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-top:6px;}
+  .model.show{display:block;}
+  .big{background:#fffdf5;border:2px solid #fed7aa;}
+  .subh{font-size:14px;font-weight:700;color:var(--accent);border-left:3px solid var(--accent);padding-left:9px;margin:18px 0 8px;}
+  .dlg{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .turn{display:flex;gap:10px;padding:5px 0;font-size:15px;line-height:1.6;}
+  .turn .who{flex:0 0 84px;font-weight:700;font-size:12.5px;padding-top:3px;color:var(--accent);}
+  .turn.b .who{color:var(--warm);}
+  .turn .say b{color:var(--ok);}
+  .wrong{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 2px;}
+  .teacher{background:var(--warm-soft);border:1px solid #fed7aa;border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .teacher h2{color:var(--warm);}
+  .teacher h3{font-size:14px;border-left:3px solid var(--warm);color:var(--warm);padding-left:9px;margin:16px 0 6px;}
+  .teacher ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head,.teacher{border-color:#ccc;break-inside:avoid;}}
+  .ladder td:first-child{white-space:nowrap;}
+  .say .rs{color:var(--muted);font-size:13px;}
+  .formula{margin:8px 0 10px;padding:12px 14px;border:2px solid var(--accent);border-radius:10px;background:#f8fafc;text-align:center;font-size:19px;font-weight:700;}
+  .formula .minus{color:var(--warm);} .formula .plus{color:var(--ok);}
+  .formula .sub{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px;}
+  .muted{color:var(--muted);font-size:12px;}
+  .stephead{font-weight:700;font-size:15px;color:var(--accent);margin:18px 0 6px;padding-top:12px;border-top:1px dashed var(--line);}
+  .rule .stephead:first-child{margin-top:2px;padding-top:0;border-top:none;}
+  .plain{margin:8px 0 2px;font-size:14.5px;line-height:1.8;}
+  table.cmp td.k b{color:var(--ok);}
+  .goal{margin:2px 0 10px;}
+  .goal:last-child{margin-bottom:0;}
+  .goal .gt{font-weight:700;color:#1f2937;}
+  .goal .gex{margin:3px 0 0 18px;color:#334155;}
+  .survey .q{margin:12px 0;}
+  .survey .qt{font-weight:700;font-size:15px;}
+  .survey textarea{width:100%;min-height:60px;font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;line-height:1.7;margin-top:4px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;cursor:pointer;}
+  .chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+  .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0;}
+  .pc{background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;}
+  .pc .pe{font-size:28px;line-height:1.2;margin-bottom:4px;}
+  .wordbox{background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:14px;margin:6px 0 10px;color:#334155;}
+  .wordbox b{color:var(--accent);}
+  .pc .ptxt{background:#f8fafc;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14.5px;line-height:1.7;color:#1f2937;}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>문법 특강 · 반말 <span class="sub">형이랑 말하기 · 해요 → 해</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <h2>학습 목표 <span class="en">Goals</span></h2>
+    <p class="lead">형이나 친구처럼 <b>편한 사이</b>에서 쓰는 말, <b>반말</b>을 배워요: "형, 저녁 <b>먹었어</b>?" · "응, 내가 <b>할게</b>." · "주말에 같이 <b>가자</b>." 그 밖의 사람(엄마 · 직장 · 처음 만난 사람 …)에게는 지금처럼 <b>해요체</b>를 써요.</p>
+    <div class="note">
+      <div class="goal"><div class="gt">1. 누구에게? 가깝고 서로 편한 사이 → 반말 / 그 밖의 사람 → 해요체 (모르면 해요체)</div>
+        <div class="gex">형, 뭐 <b>해</b>? · 엄마, 뭐 <b>하세요</b>?</div></div>
+      <div class="goal"><div class="gt">2. 만드는 법: 해요체에서 요를 빼요</div>
+        <div class="gex">먹었어<s>요</s> → <b>먹었어</b> · 할게<s>요</s> → <b>할게</b></div></div>
+      <div class="goal"><div class="gt">3. 요만 빼면 안 되는 말: 이에요 → 이야 · 저 → 나 · 네 → 응</div>
+        <div class="gex">그건 가짜<b>야</b>. · <b>내가</b> 할게. · <b>응</b>, 알았어.</div></div>
+      <div class="goal"><div class="gt">4. 부탁 · 제안: 해 줘 · 같이 하자</div>
+        <div class="gex">형, 이것 좀 <b>봐 줘</b>. · 주말에 같이 <b>가자</b>.</div></div>
+    </div>
+    <div class="series">
+      👨‍👩‍👧 <b>가족 이야기 시리즈 준비</b>: <b>특강 반말 (오늘)</b> → ① 어린 시절 기억(-던) → ② 엄마의 어린 시절, 형과 나(-(으)ㄹ 수밖에 없었어요) → ③ 엄마와 형이 해 준 조언(아무리 -아/어도) → ④ 우리 집 연말 습관(-는 대신) → ⑤ 올해 알게 된 것(-다는 걸 알게 됐어요)
+    </div>
+  </div>
+
+  <section>
+    <h2>0. 미니 복습 <span class="en">Quick review · 평가시험 51–55에서 고친 말</span></h2>
+    <p class="lead">평가시험에서 고친 말이에요. [ ] 안의 힌트를 보고 쓰세요. (띄어쓰기도 채점해요)</p>
+    <div id="review"></div>
+  </section>
+
+  <section>
+    <h2>1. 원리 <span class="en">How it works (반말)</span></h2>
+    <div class="rule">
+      <div class="stephead">STEP 1 · 누구에게 써요? 관계로 정해요</div>
+      <table class="cmp">
+        <tr><th style="width:36%">어떤 사이?</th><th class="b" style="width:22%">말투</th><th class="a">예</th></tr>
+        <tr><td><b>가깝고, 서로 편하게 말하기로 한 사이</b><br><span style="font-size:13px;color:var(--muted)">친구 · 형제 · 오래 알고 지낸 또래</span></td><td><b>반말</b></td><td class="k">형, 저녁 <b>먹었어</b>?</td></tr>
+        <tr><td><b>그 밖의 사람 (기본)</b><br><span style="font-size:13px;color:var(--muted)">처음 만난 사람 · 직장 사람 · 나이가 많은 사람</span></td><td><b>해요체</b></td><td class="k">같이 <b>가요</b>. · 이거 <b>맞아요</b>?</td></tr>
+        <tr><td><b>그 사람이 한 일을 높여서 말할 때</b><br><span style="font-size:13px;color:var(--muted)">나이·지위가 높은 사람 · 동료 · 잘 모르는 사람</span></td><td><b>해요체 + -(으)시-</b></td><td class="k">엄마, 저녁 <b>드셨어요</b>?<br>민준 씨, 점심 <b>드셨어요</b>?<br><span style="font-size:13px;color:var(--muted)">(아주 친한 동료끼리는 먹었어요?도 써요)</span></td></tr>
+      </table>
+      <p class="plain">🇬🇧 반말 is only for people you're close to <i>and</i> who are fine with it (friends, siblings). Everyone else gets 해요체 by default, and when you talk about what an older or higher-status person (or a coworker) did, add -(으)시- (드셨어요?). If you're not sure, use 해요체. Families differ (many people use 반말 with their mom), but in our lessons: brother = 반말, Mom = 해요체.</p>
+
+      <div class="stephead">STEP 2 · 만드는 법: 요를 빼요</div>
+      <div class="formula">먹었어<span class="minus">요</span> → 먹었어<div class="sub">해요체에서 끝의 요만 빼면 돼요</div></div>
+      <p class="plain">가요 → <b>가</b> · 좋아요 → <b>좋아</b> · 먹었어요 → <b>먹었어</b> · 할게요 → <b>할게</b> · 갈까요? → <b>갈까?</b> · 춥네요 → <b>춥네</b></p>
+      <p class="plain">🇬🇧 Most 해요체 endings just drop the final 요. Questions use the same form with rising intonation: 먹었어? ↗</p>
+
+      <div class="stephead">STEP 3 · 요만 빼면 안 되는 말</div>
+      <table class="cmp">
+        <tr><th style="width:40%">해요체</th><th>반말</th></tr>
+        <tr><td class="k">학생<b>이에요</b> · 가짜<b>예요</b> · 아니<b>에요</b><br>할 거<b>예요</b></td><td class="k">학생<b>이야</b> · 가짜<b>야</b> · 아니<b>야</b><br>할 거<b>야</b></td></tr>
+        <tr><td class="k"><b>저</b> · <b>제</b> 방 · <b>제가</b></td><td class="k"><b>나</b> · <b>내</b> 방 · <b>내가</b></td></tr>
+        <tr><td class="k"><b>네</b> · <b>아니요</b></td><td class="k"><b>응</b> · <b>아니</b></td></tr>
+      </table>
+      <p class="plain">🇬🇧 이에요/예요 become 이야/야 (also in 거예요 → 거야). 저/제/제가 become 나/내/내가. 네/아니요 become 응/아니. Your brother may call you 너, but you usually call him 형, not 너.</p>
+
+      <div class="stephead">STEP 4 · 부탁 · 제안</div>
+      <div class="warnbox">① <b>부탁</b>: -아/어 주세요 → <b>-아/어 줘</b> · 도와주세요 → <b>도와줘</b> · 봐 주세요 → <b>봐 줘</b></div>
+      <div class="warnbox">② <b>같이 하자</b>: 같이 가요 → 같이 <b>가자</b> · 같이 먹어요 → 같이 <b>먹자</b> (-자 = let's)</div>
+      <p class="plain">🇬🇧 Requests: -아/어 줘 ("do it for me"). Suggestions: verb stem + 자 ("let's"): 가자, 먹자, 하자.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 형이랑 자주 쓰는 말 <span class="en">Everyday 반말 (10)</span></h2>
+    <p class="lead">왼쪽은 반말, 오른쪽은 같은 뜻의 해요체예요. 앞에서 배운 단어(<b>지치다 · 정보 · 출처 · 가짜 · 대신 · 적응하다</b>)도 나와요.</p>
+    <div id="vlist"></div>
+  </section>
+
+  <section>
+    <h2>3. 반말로 바꾸기 <span class="en">해요 → 해 · 입력 즉시 채점</span></h2>
+    <p class="lead">[ ] 안의 해요체를 <b>반말</b>로 바꿔 쓰세요.</p>
+    <div id="adv"></div>
+  </section>
+
+  <section>
+    <h2>4. 형한테 말하기 <span class="en">Complete the sentences</span></h2>
+    <p class="lead">[ ] 안의 힌트를 보고 빈칸을 채우세요. 아래 <b>보기</b>에서 골라 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="wordbox">보기: <b>지쳤어</b> · <b>봐 줘</b> · <b>응</b> · <b>미안해</b> · <b>내가</b> · <b>같이 가자</b> · <b>뭐 해</b> · <b>알았어</b> · <b>고마워</b></div>
+    <div id="exp"></div>
+  </section>
+
+  <section class="big">
+    <h2>5. 🏠 실전 대화 — 형이랑 <span class="en">Talking with my brother</span></h2>
+    <p class="lead">선생님과 <b>역할을 나눠 소리 내어</b> 읽어요. 형도 나도 <b>반말</b>이에요. 엄마 이야기를 할 때는 <b>-(으)시-</b>를 써요(오신대). 그다음 대본을 덮고 <b>우리 집 이야기</b>로 바꿔서 말해 봐요.</p>
+
+    <div class="subh">장면 ① 평일 저녁 · 회사에서 돌아와서</div>
+    <div class="dlg">
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">왔어? 오늘 좀 늦었네.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">응, 회의가 많아서 좀 <b>지쳤어</b>. 형은 저녁 <b>먹었어</b>?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">아니, 아직. 엄마는 오늘 늦게 오신대.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">그럼 우리가 저녁 <b>만들까</b>?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">나도 피곤해. 그냥 시켜 먹자.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">배달은 비싸잖아. 배달 대신 라면 끓여 <b>먹자</b>.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">좋아. 그럼 네가 라면 끓여. 내가 설거지할게.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say"><b>알았어</b>. 형, 계란 좀 꺼내 <b>줘</b>.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">응. 몇 개?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">두 개. 고마워!</span></div>
+    </div>
+
+    <div class="subh">장면 ② 금요일 밤 · 주말 계획</div>
+    <div class="dlg">
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">이번 주말에 뭐 해?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">아직 몰라. 형은?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">토요일에 친구들이랑 영화 보러 가. 너도 같이 갈래?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">무슨 <b>영화야</b>?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">인공지능 영화야. 인터넷에서 후기가 좋대.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">진짜? 그 후기 출처가 <b>어디야</b>? 가짜 후기일지도 몰라.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">하하, 너 요즘 너무 의심해. 내 친구가 벌써 봤는데 볼 만하대.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">알았어, 나도 <b>갈게</b>. 그럼 일요일에는 집에서 마인크래프트 같이 <b>하자</b>.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">좋아. 이번에는 내가 집 지을게. 너는 정원 만들어.</span></div>
+    </div>
+    <p class="lead" style="font-size:13px;color:var(--muted)">🇬🇧 갈래? = 갈래요? ("want to go?") · 좋대 / 볼 만하대 = 좋대요 / 볼 만하대요 ("they say…", L4 전하기에서 요만 뺐어요) · 오신대 = 엄마는 높여서 -(으)시-</p>
+
+    <div class="subh">빈칸 채우기</div>
+    <p class="lead">대화를 떠올리며, <b>대화에 나온 반말 그대로</b> 채우세요.</p>
+    <div id="dlgblank"></div>
+  </section>
+
+  <section>
+    <h2>6. 숙제 · 형한테 보내는 문자 <span class="en">Homework · a text to my brother (반말)</span></h2>
+    <p class="lead">형한테 보내는 문자를 <b>반말</b>로 5~6문장 써 보세요. 주제: 오늘 회사에서 있었던 일 · 이번 주말 계획 · 저녁 메뉴 정하기 중 하나.</p>
+    <ul style="font-size:14.5px;margin:6px 0 4px;padding-left:20px;line-height:1.9">
+      <li><b>요를 뺀 말 3번 이상</b> (먹었어 · 할게 · 좋아 …)</li>
+      <li><b>이야/야 1번</b> (…거야 · …이야)</li>
+      <li><b>질문 1번</b> + <b>-자 1번</b> (같이 …자)</li>
+      <li>(선택) 실제로 형한테 한국어로 보내 보기 📱</li>
+    </ul>
+    <button class="hintbtn" onclick="toggleModel('fm')">예시 보기</button>
+    <div class="model" id="fm">예: 형, 나 오늘 좀 늦을 거야. 회의가 세 개나 있어서 너무 지쳤어. 형은 저녁 먹었어? 아직 안 먹었으면 같이 먹자. 내가 집에 가는 길에 김밥 사 갈게. 형은 무슨 김밥이 좋아?</div>
+    <div class="subh">여기에 쓰고 바로 제출하세요</div>
+    <textarea id="hwtext" style="width:100%;min-height:96px;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;line-height:1.7" placeholder="형, 나 오늘 …"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" style="background:var(--accent);color:#fff;border:none;font-weight:700;font-size:14px;padding:9px 16px" onclick="submitHwBanmal()">✅ 제출하기</button>
+      <span id="hwmsg" style="font-size:13.5px;font-weight:600"></span>
+    </div>
+    <p class="lead" style="font-size:12.5px;color:var(--muted)">제출 후 <b>첨삭</b>은 <a href="숙제.html" style="color:var(--accent);font-weight:600">숙제 페이지</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <div class="teacher">
+    <h2>👩‍🏫 선생님 카드 <span class="en">말하기 중심 · 선생님은 짧게, 학습자가 길게</span></h2>
+
+    <h3>① 원리 설명하기 (5분): 질문으로 진행해요</h3>
+    <p class="lead">원리 STEP 1~4를 차례로 보면서, 선생님이 묻고 학습자가 답해요.</p>
+    <ul>
+      <li><b>STEP 1</b> · "형한테는? 엄마한테는? 회사 동료한테는?" → 반말 / 해요체 / 해요체</li>
+      <li><b>STEP 2</b> · "먹었어요, 할게요, 갈까요? 형한테는?" → <b>먹었어 · 할게 · 갈까?</b></li>
+      <li><b>STEP 3</b> · "그건 가짜예요. 제가 할게요. 네, 알았어요. 형한테는?" → 가짜<b>야</b> · <b>내가</b> 할게 · <b>응</b>, 알았어</li>
+      <li><b>STEP 4</b> · "형한테 컴퓨터를 봐 달라고 해 보세요. 주말에 영화 보러 가자고 해 보세요." → 봐 <b>줘</b> · 같이 <b>가자</b></li>
+    </ul>
+
+    <h3>② 역할극 카드 (10분): "형한테 한 번, 엄마한테 한 번"</h3>
+    <p class="lead">상황 카드를 하나 뽑아요. 선생님이 먼저 <b>형</b> 역(반말)을 하고, 같은 상황을 <b>엄마</b> 역(해요체)으로 한 번 더 해요. 학습자는 <b>말투를 바꿔서</b> 같은 내용을 말해요. 한 상황에 <b>3번 이상</b> 주고받기.</p>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🍜</div><b>① 저녁 메뉴</b><div class="ptxt">오늘 저녁 뭐 먹을지 정해요.</div></div>
+      <div class="pc"><div class="pe">📅</div><b>② 주말 계획</b><div class="ptxt">주말에 같이 할 일을 제안해요.</div></div>
+      <div class="pc"><div class="pe">💻</div><b>③ 부탁</b><div class="ptxt">컴퓨터가 이상해요. 봐 달라고 부탁해요.</div></div>
+      <div class="pc"><div class="pe">🏢</div><b>④ 오늘 하루</b><div class="ptxt">오늘 회사에서 있었던 일을 이야기해요.</div></div>
+    </div>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🎤</div><b>학습자 카드 · 형한테 / 엄마한테</b><br>· 뭐 해? / 뭐 하세요?<br>· 같이 먹자. / 같이 먹어요.<br>· 이것 좀 봐 줘. / 이것 좀 봐 주세요.<br>· 내가 할게. / 제가 할게요.<br>· 응, 알았어. / 네, 알겠어요.</div>
+      <div class="pc"><div class="pe">👩‍🏫</div><b>선생님 카드 · 질문</b> <button class="hintbtn" onclick="toggleModel('tcard')">🔒 선생님만 보기</button><div class="model" id="tcard" style="color:var(--ink);background:#fff;border-color:#fed7aa">① 형: "오늘 저녁 뭐 먹을래?" → 엄마: "오늘 저녁 뭐 먹을까?" (학습자: 엄마한테는 "…드실래요?/…먹어요"로)<br>② 형: "주말에 바빠?" → 엄마: "주말에 시간 있어?" (학습자가 -자 / -아/어요로 제안)<br>③ 형: "왜? 뭐가 안 돼?" → 엄마: "어디가 이상해?" (학습자: 봐 줘 / 봐 주세요)<br>④ 형: "오늘 회사 어땠어?" → 엄마: "오늘 힘들었어?" (지치다 · 회의 · 일 단어 쓰게)<br><span style="color:var(--muted)">학습자가 형한테 "-요"를 붙이면 웃으면서 "형한테는?" 하고 다시 말하게 해요. 엄마한테 반말이 나오면 "엄마한테는?"</span></div></div>
+    </div>
+
+    <p class="lead">다음: <b>Lesson 56 · 어린 시절 기억(-던)</b>. 형과의 대화는 이제부터 서로 반말로 나와요.</p>
+    <p class="lead" style="color:var(--warm)">수업 말하기 목표(대본 없이): ② 역할극에서 형한테 반말, 엄마한테 해요체로 같은 내용 말하기(상황 2개 이상).<br>숙제는 6번 섹션(형한테 보내는 문자 5~6문장) → 제출.</p>
+  </div>
+
+  <footer>문법 특강 · 반말 · 형이랑 말하기 · 가족 이야기 시리즈 준비</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); } // 띄어쓰기 정확 채점
+
+const VOCAB=[ // [반말 예문, 해요체 · 영어]
+  ['<b>응</b>, 먹었어. / <b>아니</b>, 아직.','네, 먹었어요. / 아니요, 아직이요. · yes / no'],
+  ['<b>내가</b> 할게. <b>내</b> 방에 있어.','제가 할게요. 제 방에 있어요. · I / my'],
+  ['형, 지금 <b>뭐 해</b>?','뭐 해요? · What are you doing?'],
+  ['밥 <b>먹었어</b>?','밥 먹었어요? (어른·동료에게는 드셨어요?) · Have you eaten? (a common hello)'],
+  ['<b>알았어</b>. 내일 깨워 줄게.','알겠어요 / 알았어요. · Got it. OK.'],
+  ['도와줘서 <b>고마워</b>. 늦어서 <b>미안해</b>.','고마워요 · 미안해요 · thanks / sorry'],
+  ['오늘 회의가 많아서 너무 <b>지쳤어</b>.','지쳤어요 · 지치다 = to be worn out (L54)'],
+  ['그 사진 <b>가짜야</b>. 출처가 <b>어디야</b>?','가짜예요 · 어디예요? · 가짜 · 출처 (L52·L53)'],
+  ['배달 <b>대신</b> 라면 먹<b>자</b>.','라면 먹어요 (제안) · 대신 = instead of (L51) · -자 = let\'s'],
+  ['형, 새 회사에 잘 <b>적응했어</b>?','적응했어요? · 적응하다 = to adapt (L55)']
+];
+const REVIEW=[ // [힌트, 앞, 정답(|), 뒤]
+  ['on the internet · 에/에서','인공지능은 ','인터넷에서',' 정보를 찾아요.'],
+  ['연습하다 · 한 단어 · -아/어야','새 일에 적응하려면 매일 ','연습해야',' 해요.'],
+  ['말하다 · 과거 · 한 단어','팀장님이 그건 제 책임이라고 ','말했어요','.'],
+  ['directly · 에 없이','중요한 결정은 제가 ','직접',' 할 거예요.'],
+  ['틀리다 · 단점은 … -다는 거예요','번역기의 단점은 가끔 ','틀린다는 거예요','.']
+];
+const ADV=[ // [해요체, 앞, 반말 정답, 뒤]
+  ['가요','형, 나 먼저 ','가','.'],
+  ['먹었어요?','밥 ','먹었어','?'],
+  ['볼 거예요','주말에 친구랑 영화 ','볼 거야','.'],
+  ['학생이에요','내 친구 동생은 아직 ','학생이야','.'],
+  ['아니에요','그거 진짜 사진 ','아니야','. 가짜야.'],
+  ['피곤해요','오늘 일이 많아서 좀 ','피곤해','.'],
+  ['제가 할게요','설거지는 ','내가 할게','.'],
+  ['도와주세요','형, 이것 좀 ','도와줘','.'],
+  ['적응했어요?','형, 새 회사에 잘 ','적응했어','?'],
+  ['같이 봐요 (제안)','이 영화 볼 만하대. 주말에 같이 ','보자','.']
+];
+const EXP=[ // [앞, 정답(|), 뒤, 힌트]
+  ['형: 저녁 먹었어? → 나: ','응',', 먹었어.','yes · 보기에서'],
+  ['오늘 설거지는 ','내가',' 할게.','I · 보기에서'],
+  ['형, 도와줘서 ','고마워','.','thanks · 보기에서'],
+  ['오늘 회의가 다섯 개라서 너무 ','지쳤어','.','worn out · 보기에서'],
+  ['토요일에 영화 보러 ','같이 가자','.','let\'s go together · 보기에서'],
+  ['형: 내일 일찍 깨워 줘. → 나: ','알았어','.','got it · 보기에서'],
+  ['형, 지금 ','뭐 해','?','what are you doing · 보기에서'],
+  ['형, 내 컴퓨터 좀 ','봐 줘','.','please look · 보기에서']
+];
+const DLG=[ // 실전 대화 [앞, 정답, 뒤, 힌트]
+  ['응, 회의가 많아서 좀 ','지쳤어','.','지쳤어요 → 반말'],
+  ['형은 저녁 ','먹었어','?','먹었어요? → 반말'],
+  ['그럼 우리가 저녁 ','만들까','?','만들까요? → 반말'],
+  ['배달 대신 라면 끓여 ','먹자','.','같이 먹어요 → -자'],
+  ['형, 계란 좀 꺼내 ','줘','.','주세요 → 반말'],
+  ['무슨 ','영화야','?','영화예요? → 반말'],
+  ['그 후기 출처가 ','어디야','?','어디예요? → 반말'],
+  ['일요일에는 집에서 마인크래프트 같이 ','하자','.','같이 해요 → -자']
+];
+function el(id){return document.getElementById(id);}
+VOCAB.forEach((p,i)=>el("vlist").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="ko"><span class="num">${i+1}.</span> ${p[0]}</div><div class="lbl" style="margin-left:22px">${p[1]}</div></div>`));
+
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+REVIEW.forEach((r,i)=>el("review").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+   <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${r[2]}" data-k="rv${i}">
+   <span class="ko">${r[3]}</span><span class="fb" id="fb_rv${i}"></span></div></div>`));
+ADV.forEach((a,i)=>el("adv").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${a[0]}]</span>
+   <span class="ko">${a[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${a[2]}" data-k="a${i}">
+   <span class="ko">${a[3]}</span><span class="fb" id="fb_a${i}"></span></div></div>`));
+EXP.forEach((e,i)=>el("exp").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${e[0]}</span>
+   ${IN} class="ans mid" data-type="exact" data-ans="${e[1]}" data-k="e${i}">
+   <span class="ko">${e[2]}</span><span class="lbl">[${e[3]}]</span><span class="fb" id="fb_e${i}"></span></div></div>`));
+DLG.forEach((d,i)=>el("dlgblank").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${d[0]}</span>
+   ${IN} class="ans mid" data-type="exact" data-ans="${d[1]}" data-k="d${i}">
+   <span class="ko">${d[2]}</span><span class="lbl">[${d[3]}]</span><span class="fb" id="fb_d${i}"></span></div></div>`));
+
+const KEY="special_banmal_v1";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; localStorage.setItem(KEY,JSON.stringify(store));
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function updateScore(){
+  let done=0,ok=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function toggleModel(id){ document.getElementById(id).classList.toggle("show"); }
+async function submitHwBanmal(){
+  const ta=el("hwtext"), msg=el("hwmsg");
+  const t=ta.value.trim();
+  if(!t){ msg.textContent="내용을 적어 주세요."; msg.style.color="#dc2626"; return; }
+  msg.textContent="제출 중…"; msg.style.color="#6b7280";
+  try{
+    const res=await fetch("https://korean.songfamily.work/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ kind:"homework", title:"문법 특강 · 반말 숙제", learner_name:null,
+        payload:{ lesson:"문법 특강 · 반말(형이랑 말하기)", text:t } })});
+    if(res.ok){ msg.textContent="✅ 제출됐어요! 첨삭은 숙제 페이지에서 볼 수 있어요."; msg.style.color="#0d9488"; ta.value=""; delete store.hw; localStorage.setItem(KEY,JSON.stringify(store)); }
+    else { msg.textContent="제출 실패: "+res.status; msg.style.color="#dc2626"; }
+  }catch(e){ msg.textContent="오류: "+e; msg.style.color="#dc2626"; }
+}
+function resetAll(){
+  if(!confirm("연습 답을 모두 지울까요?")) return;
+  localStorage.removeItem(KEY); for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+document.addEventListener("input",e=>{
+  if(e.target.dataset.k) check(e.target);
+  else if(e.target.id==="hwtext"){ store.hw=e.target.value; localStorage.setItem(KEY,JSON.stringify(store)); }
+});
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+if(store.hw) el("hwtext").value=store.hw; // 숙제 임시 저장 복원
+updateScore();
+</script>
+</body>
+</html>

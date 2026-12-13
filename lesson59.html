@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 59 · 우리 집 연말 습관</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  .series{background:#fdf6e9;border:1px solid #f3dcb3;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#5c4a1e;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:18px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  .note .en{font-size:12px;color:var(--muted);font-weight:500;font-style:italic;margin-left:4px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .rule{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:8px 0;line-height:1.85;}
+  .rule b{color:var(--accent);}
+  .rule .ex{color:var(--ok);font-weight:600;}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0 2px;font-size:14px;line-height:1.9;}
+  .warnbox{background:var(--warm-soft);border:1px solid #fed7aa;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13.5px;}
+  table.vocab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px;}
+  table.vocab th,table.vocab td{border:1px solid var(--line);padding:7px 9px;text-align:left;}
+  table.vocab th{background:#f3f4f6;}
+  table.conj{border-collapse:collapse;font-size:14px;margin:6px 0 2px;width:100%;}
+  table.conj th,table.conj td{border:1px solid var(--line);padding:6px 9px;text-align:center;}
+  table.conj th{background:#f3f4f6;font-weight:700;}
+  table.conj td.k{color:var(--ok);font-weight:600;}
+  table.cmp{border-collapse:collapse;font-size:14px;margin:8px 0 2px;width:100%;}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  table.cmp th{background:#f3f4f6;}
+  table.cmp th.a{color:var(--warm);} table.cmp th.b{color:var(--accent);}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:220px;text-align:center;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  .hintbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;}
+  .model{display:none;font-size:13.5px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-top:6px;}
+  .model.show{display:block;}
+  .big{background:#fffdf5;border:2px solid #fed7aa;}
+  .subh{font-size:14px;font-weight:700;color:var(--accent);border-left:3px solid var(--accent);padding-left:9px;margin:18px 0 8px;}
+  .dlg{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;}
+  .turn{display:flex;gap:10px;padding:5px 0;font-size:15px;line-height:1.6;}
+  .turn .who{flex:0 0 84px;font-weight:700;font-size:12.5px;padding-top:3px;color:var(--accent);}
+  .turn.b .who{color:var(--warm);}
+  .turn .say b{color:var(--ok);}
+  .wrong{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 2px;}
+  .teacher{background:var(--warm-soft);border:1px solid #fed7aa;border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .teacher h2{color:var(--warm);}
+  .teacher h3{font-size:14px;border-left:3px solid var(--warm);color:var(--warm);padding-left:9px;margin:16px 0 6px;}
+  .teacher ul{margin:6px 0 0;padding-left:20px;font-size:14.5px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head,.teacher{border-color:#ccc;break-inside:avoid;}}
+  .ladder td:first-child{white-space:nowrap;}
+  .say .rs{color:var(--muted);font-size:13px;}
+  .formula{margin:8px 0 10px;padding:12px 14px;border:2px solid var(--accent);border-radius:10px;background:#f8fafc;text-align:center;font-size:19px;font-weight:700;}
+  .formula .minus{color:var(--warm);} .formula .plus{color:var(--ok);}
+  .formula .sub{font-size:13px;font-weight:500;color:var(--muted);margin-top:6px;}
+  .muted{color:var(--muted);font-size:12px;}
+  .stephead{font-weight:700;font-size:15px;color:var(--accent);margin:18px 0 6px;padding-top:12px;border-top:1px dashed var(--line);}
+  .rule .stephead:first-child{margin-top:2px;padding-top:0;border-top:none;}
+  .plain{margin:8px 0 2px;font-size:14.5px;line-height:1.8;}
+  table.cmp td.k b{color:var(--ok);}
+  .goal{margin:2px 0 10px;}
+  .goal:last-child{margin-bottom:0;}
+  .goal .gt{font-weight:700;color:#1f2937;}
+  .goal .gex{margin:3px 0 0 18px;color:#334155;}
+  .survey .q{margin:12px 0;}
+  .survey .qt{font-weight:700;font-size:15px;}
+  .survey textarea{width:100%;min-height:60px;font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:8px;line-height:1.7;margin-top:4px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;cursor:pointer;}
+  .chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft);}
+  .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0;}
+  .pc{background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;}
+  .pc .pe{font-size:28px;line-height:1.2;margin-bottom:4px;}
+  .wordbox{background:#f8fafc;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:14px;margin:6px 0 10px;color:#334155;}
+  .wordbox b{color:var(--accent);}
+  .pc .ptxt{background:#f8fafc;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14.5px;line-height:1.7;color:#1f2937;}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>Lesson 59 · 가족 이야기 ④ 우리 집 연말·생일 습관 <span class="sub">-는 대신</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <h2>학습 목표 <span class="en">Goals</span></h2>
+    <p class="lead">우리 집 연말·생일 습관과 올해의 계획을 이야기해요: "올해는 <b>외식하는 대신</b> 집에서 같이 요리해요." · "네가 미역국을 <b>끓이는 대신</b> 설거지는 내가 할게."</p>
+    <div class="note">
+      <div class="goal"><div class="gt">1. A 말고 B를 해요: -는 대신</div>
+        <div class="gex">케이크를 <b>사는 대신</b> 직접 만들었어요.</div></div>
+      <div class="goal"><div class="gt">2. 만드는 법: 동사 어간 + 는 대신 (명사는 N 대신, L51)</div>
+        <div class="gex">사는 · 먹는 · <b>만드는</b> (ㄹ 빠짐) · 선물 <b>대신</b></div></div>
+      <div class="goal"><div class="gt">3. 시제는 문장 끝에서: 했어요 · 할 거예요</div>
+        <div class="gex">작년에는 외식하는 대신 집에서 <b>먹었어요</b>.</div></div>
+      <div class="goal"><div class="gt">4. 거래 "그 대신": 내가 …는 대신 너는 … / 비싼 대신 맛있어요</div>
+        <div class="gex">내가 <b>요리하는 대신</b> 형이 설거지해.</div></div>
+    </div>
+    <div class="series">
+      👨‍👩‍👧 <b>가족 이야기 시리즈</b>: 특강 반말 → ① 어린 시절 기억(-던) → ② 엄마의 어린 시절, 형과 나(-(으)ㄹ 수밖에 없었어요) → ③ 엄마와 형이 해 준 조언(아무리 -아/어도) → <b>④ 우리 집 연말·생일 습관(-는 대신, 오늘)</b> → ⑤ 올해 알게 된 것(-다는 걸 알게 됐어요) → 평가시험12 → 복습15
+    </div>
+  </div>
+
+  <section>
+    <h2>0. 미니 복습 <span class="en">Quick review · L58 숙제</span></h2>
+    <p class="lead">지난 숙제(기억에 남는 조언)에서 고친 말이에요. [ ] 안의 힌트를 보고 쓰세요.</p>
+    <div id="review"></div>
+  </section>
+
+  <section>
+    <h2>1. 원리 <span class="en">How it works (-는 대신)</span></h2>
+    <div class="rule">
+      <div class="stephead">STEP 1 · 뜻: A 말고 B를 해요</div>
+      <table class="cmp">
+        <tr><th style="width:44%" class="b">A (안 해요)</th><th class="a">B (해요)</th></tr>
+        <tr><td class="k">케이크를 <b>사는 대신</b></td><td class="k">집에서 직접 만들었어요.</td></tr>
+        <tr><td class="k">식당에서 <b>외식하는 대신</b></td><td class="k">집에서 같이 요리해요.</td></tr>
+        <tr><td class="k">선물을 <b>주는 대신</b></td><td class="k">손편지를 썼어요.</td></tr>
+      </table>
+      <p class="plain">🇬🇧 A-는 대신 B = "instead of doing A, (I do) B". You already know 밥 <b>대신</b> (L51): noun + 대신. Today it's a verb + 는 대신.</p>
+
+      <div class="stephead">STEP 2 · 만드는 법: 동사 어간 + 는 대신</div>
+      <div class="formula">사<span class="minus">다</span> → 사<span class="plus">는 대신</span><div class="sub">지금 다니는 회사(L49)의 '-는'과 같아요</div></div>
+      <p class="plain">사다 → <b>사는</b> 대신 · 먹다 → <b>먹는</b> 대신 · 외식하다 → <b>외식하는</b> 대신 · 만들다 → <b>만드는</b> 대신 (ㄹ 빠짐) · 놀다 → <b>노는</b> 대신</p>
+      <p class="plain">🇬🇧 Same -는 as 다니는 회사. ㄹ drops before 는: 만드는, 노는. Nouns: 케이크 대신, 선물 대신.</p>
+
+      <div class="stephead">STEP 3 · 시제(tense): 문장 끝에서 바꿔요</div>
+      <table class="cmp">
+        <tr><th style="width:22%">언제</th><th>한국어</th></tr>
+        <tr><td>늘 (습관)</td><td class="k">우리 집은 케이크를 사는 대신 직접 <b>만들어요</b>.</td></tr>
+        <tr><td>작년</td><td class="k">작년에는 외식하는 대신 집에서 <b>먹었어요</b>.</td></tr>
+        <tr><td>올해 (계획)</td><td class="k">올해는 선물을 사는 대신 손편지를 <b>쓸 거예요</b>.</td></tr>
+      </table>
+      <p class="plain">🇬🇧 Keep 는 대신 the same and change only the end, just like L57 and L58.</p>
+
+      <div class="stephead">STEP 4 · 알아 두면 좋은 것 두 가지</div>
+      <div class="warnbox">① <b>거래: "그 대신"</b>의 뜻도 있어요: 내가 <b>요리하는 대신</b> 형이 설거지해. = 내가 요리할게, <b>그 대신</b> 형은 설거지해. (STEP 1과 달리 둘 다 해요!)</div>
+      <div class="warnbox">② 형용사는 <b>-(으)ㄴ 대신</b> = "좋은 점도 있어요": 이 빵집은 좀 <b>비싼 대신</b> 정말 맛있어요.</div>
+      <p class="plain">🇬🇧 ① A deal: "I'll cook, and in return you wash the dishes." Unlike STEP 1, both things happen. ② With adjectives: "It's a bit pricey, but (to make up for it) it's really good." 대신에 = 대신 (에 is optional).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 연말·생일 어휘 <span class="en">Year-end &amp; birthday words (10)</span></h2>
+    <p class="lead">연말과 생일을 이야기할 때 쓰는 말이에요. 앞에서 본 단어(<b>소중하다 · 직접 · 추천하다 · 경험 · 추억 · 챙기다 · 아끼다</b>)도 다시 나와요.</p>
+    <div id="vlist"></div>
+  </section>
+
+  <section>
+    <h2>3. -는 대신 만들기 <span class="en">Make the form · 입력 즉시 채점</span></h2>
+    <p class="lead">[ ] 안의 말을 <b>-는 대신</b>(형용사는 -(으)ㄴ 대신)으로 바꿔 쓰세요. ㄹ은 빠져요!</p>
+    <div id="adv"></div>
+  </section>
+
+  <section>
+    <h2>4. 문장 채우기 <span class="en">Complete the sentences</span></h2>
+    <p class="lead">[ ] 안의 힌트를 보고 빈칸을 채우세요. 아래 <b>보기</b>에서 골라 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="wordbox">보기: <b>손편지</b> · <b>촛불</b> · <b>연말</b> · <b>외식</b> · <b>장식했어요</b> · <b>소원</b> · <b>송년회</b> · <b>미역국</b> · <b>선물 교환</b></div>
+    <div id="exp"></div>
+  </section>
+
+  <section class="big">
+    <h2>5. 🏠 실전 대화 — 올해 연말, 엄마 생신 <span class="en">Year-end plans · Mom's birthday</span></h2>
+    <p class="lead">선생님과 <b>역할을 나눠 소리 내어</b> 읽어요. 엄마한테는 <b>해요체</b>, 형하고는 <b>반말</b>이에요. 그다음 대본을 덮고 <b>우리 집 습관</b>으로 바꿔서 말해 봐요.</p>
+
+    <div class="subh">장면 ① 12월 초 · 저녁 먹고 엄마와</div>
+    <div class="dlg">
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">올해 연말에는 뭐 할까?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">작년에는 식당에서 외식했잖아요. 올해는 <b>외식하는 대신</b> 집에서 같이 요리해요.</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">좋아. 그럼 음식은 뭐 할까?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">엄마가 만들어 주시던 잡채요! 그리고 케이크는 <b>사는 대신</b> 제가 직접 만들어 볼게요.</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">네가? 할 수 있겠어?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">영상 보면서 해 볼게요. 아무리 어려워도 끝까지 해 볼게요.</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">그래. 그럼 내가 잡채를 <b>만드는 대신</b> 너는 설거지해.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">에이, 엄마… 알았어요. 선물은 어떻게 해요?</span></div>
+      <div class="turn b"><span class="who">👩 엄마</span><span class="say">올해는 비싼 선물을 <b>주는 대신</b> 손편지를 쓰자. 그게 더 소중해.</span></div>
+    </div>
+
+    <div class="subh">장면 ② 주말 · 형 방에서</div>
+    <div class="dlg">
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">다음 주가 엄마 생신이잖아. 뭐 할까?</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">작년처럼 식당 갈까?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">음, 이번에는 식당에 <b>가는 대신</b> 우리가 생일상을 차려 드리자.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">좋아! 미역국은 내가 끓일게.</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">오, 그럼 네가 미역국을 <b>끓이는 대신</b> 설거지는 내가 할게.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">케이크는?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">케이크는 사자. 동네 빵집 케이크가 좀 <b>비싼 대신</b> 진짜 맛있어. 내가 추천할게.</span></div>
+      <div class="turn"><span class="who">🙂 나</span><span class="say">그리고 선물 대신 우리 어릴 때 사진으로 앨범을 만들까?</span></div>
+      <div class="turn b"><span class="who">🧑 형</span><span class="say">진짜 좋은 생각이다! 엄마가 촛불 끄고 소원 빌 때 보여 드리자.</span></div>
+    </div>
+    <p class="lead" style="font-size:13px;color:var(--muted)">🇬🇧 생신 = 생일 (높임, L9) · 생일상을 차려 드리다 = to prepare a birthday meal for (an elder) · 미역국을 끓이다 = to make seaweed soup (a Korean birthday tradition) · 선물 대신 = noun + 대신 (L51) · 보여 드리다 = to show (to an elder)</p>
+
+    <div class="subh">빈칸 채우기</div>
+    <p class="lead">대화를 떠올리며, <b>대화에 나온 형태 그대로</b> 채우세요.</p>
+    <div id="dlgblank"></div>
+  </section>
+
+  <section>
+    <h2>6. 숙제 · 우리 집 연말·생일 습관 <span class="en">Homework · our family's habits</span></h2>
+    <p class="lead">우리 집의 <b>연말이나 생일 습관</b>을 소개하고, <b>올해 바꿔 보고 싶은 것</b>도 써 보세요. 5~6문장.</p>
+    <ul style="font-size:14.5px;margin:6px 0 4px;padding-left:20px;line-height:1.9">
+      <li><b>-는 대신</b> 2번 (우리 집 습관 1번 + 올해 계획 1번)</li>
+      <li>(선택) <b>N 대신</b> 또는 <b>-(으)ㄴ 대신</b>(비싼 대신 …) 1번</li>
+      <li>아이디어: 연말에 어디서 · 무슨 음식 · 선물 · 12월 31일 밤 · 생일 케이크 · 미역국</li>
+    </ul>
+    <button class="hintbtn" onclick="toggleModel('fm')">예시 보기</button>
+    <div class="model" id="fm">예: 우리 집은 연말에 식당에서 외식하는 대신 집에서 같이 저녁을 먹어요. 보통 엄마가 잡채를 만드시고, 형이랑 저는 설거지를 해요. 생일에는 케이크 대신 떡을 먹을 때도 있어요. 올해는 선물을 사는 대신 가족한테 손편지를 쓸 거예요. 조금 부끄럽지만 더 기억에 남을 것 같아요.</div>
+    <div class="subh">여기에 쓰고 바로 제출하세요</div>
+    <textarea id="hwtext" style="width:100%;min-height:96px;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;line-height:1.7" placeholder="우리 집은 연말에 …는 대신 …"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" style="background:var(--accent);color:#fff;border:none;font-weight:700;font-size:14px;padding:9px 16px" onclick="submitHw59()">✅ 제출하기</button>
+      <span id="hwmsg" style="font-size:13.5px;font-weight:600"></span>
+    </div>
+    <p class="lead" style="font-size:12.5px;color:var(--muted)">제출 후 <b>첨삭</b>은 <a href="숙제.html" style="color:var(--accent);font-weight:600">숙제 페이지</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <div class="teacher">
+    <h2>👩‍🏫 선생님 카드 <span class="en">말하기 중심 · 선생님은 짧게, 학습자가 길게</span></h2>
+
+    <h3>① 원리 설명하기 (5분): 질문으로 진행해요</h3>
+    <p class="lead">원리 STEP 1~4를 차례로 보면서, 선생님이 묻고 학습자가 답해요.</p>
+    <ul>
+      <li><b>STEP 1</b> · "생일에 케이크를 안 샀어요. 직접 만들었어요. 한 문장으로?" → 케이크를 <b>사는 대신</b> 직접 만들었어요</li>
+      <li><b>STEP 2</b> · "먹다? 외식하다? 만들다? 놀다?" → 먹는 · 외식하는 · <b>만드는 · 노는</b> 대신 (ㄹ 빠짐 확인)</li>
+      <li><b>STEP 3</b> · "작년 연말에는 뭐 했어요? 올해는요?" → …는 대신 …했어요 / …할 거예요</li>
+      <li><b>STEP 4</b> · "형이랑 집안일을 나눠요. 거래해 보세요!" → 내가 …는 대신 형이 … · "좋아하는 식당 하나, 좋은 점과 아쉬운 점?" → …(으)ㄴ 대신 …</li>
+    </ul>
+
+    <h3>② 🤝 집안일 거래 협상 (10분) <span class="en">two-way information gap · negotiation</span></h3>
+    <p class="lead">이번 주말 집안일 6개를 <b>형</b>(선생님)과 나눠요. 서로 <b>무엇을 싫어하는지 몰라요</b>. 물어보고, <b>-는 대신</b>으로 거래해요. 형한테는 반말!</p>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🧹</div><b>청소기 돌리기</b></div>
+      <div class="pc"><div class="pe">🍽️</div><b>설거지</b></div>
+      <div class="pc"><div class="pe">👕</div><b>빨래 개기</b></div>
+      <div class="pc"><div class="pe">🛒</div><b>장 보기</b></div>
+      <div class="pc"><div class="pe">🗑️</div><b>쓰레기 버리기</b></div>
+      <div class="pc"><div class="pe">🍳</div><b>저녁 요리</b></div>
+    </div>
+    <div class="note" style="margin:6px 0 10px">
+      <div class="goal"><div class="gt">🎯 목표</div><div class="gex">6개를 <b>3개씩</b> 나누고, 두 사람 다 "좋아, 거래 성사!"라고 하면 끝</div></div>
+      <div class="goal"><div class="gt">🃏 규칙</div><div class="gex">상대 카드를 <b>보면 안 돼요</b>. <b>학습자가 먼저 제안</b>해요. 거래할 때마다 <b>-는 대신</b>을 써요. 둘 다 싫어하는 일이 하나 있어요. 그건 어떻게 할까요?</div></div>
+    </div>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🙂</div><b>학습자 카드 (나)</b> <button class="hintbtn" onclick="toggleModel('lcard')">🔒 학습자만 보기</button><div class="model" id="lcard" style="color:var(--ink);background:#fff;border-color:#bfdbfe">😖 하기 싫은 일: <b>설거지 · 쓰레기 버리기</b><br>😊 괜찮은 일: <b>저녁 요리 · 장 보기</b><br>🤷 나머지는 상관없어요.<br><span style="color:var(--muted)">형이 뭘 싫어하는지 먼저 물어보면 거래가 쉬워요!</span></div></div>
+      <div class="pc"><div class="pe">🧑</div><b>선생님 카드 (형)</b> <button class="hintbtn" onclick="toggleModel('tcard')">🔒 선생님만 보기</button><div class="model" id="tcard" style="color:var(--ink);background:#fff;border-color:#fed7aa">😖 하기 싫은 일: <b>저녁 요리 · 쓰레기 버리기</b><br>😊 괜찮은 일: <b>설거지 · 청소기 돌리기</b><br>🤷 나머지는 상관없어요.<br><span style="color:var(--muted)">처음 제안은 한 번 일부러 거절해요 ("싫어, 그 대신 …"). 학습자가 -는 대신 없이 말하면 "그럼 나한테 뭐 해 줄 건데?" 하고 되물어요. 둘 다 싫은 쓰레기는 "이번 주는 내가 버리는 대신 다음 주는 네가 버려" 같은 거래가 나오게 기다려 줘요.</span></div></div>
+    </div>
+    <div class="pcards">
+      <div class="pc"><div class="pe">🎤</div><b>거래할 때 쓰는 말</b><br>· 묻기: "형은 뭐가 제일 하기 싫어?"<br>· 제안: "내가 <b>…는 대신</b> 형이 … 해 줘."<br>· 거절: "싫어. 그 대신 …"<br>· 다시: "그럼 이건 어때?"<br>· 끝: "좋아, 거래 성사!"</div>
+      <div class="pc"><div class="pe">✅</div><b>끝나고 학습자가 체크</b><br>□ 형한테 질문 2개 이상 했어요<br>□ -는 대신으로 제안 3번 이상 했어요<br>□ 6개 다 나눴어요<br>□ 끝까지 반말로 했어요<br><span style="color:var(--muted)">선생님은 마지막에 고칠 문장 <b>하나만</b> 말해 줘요.</span></div>
+    </div>
+    <p class="lead" style="font-size:13px;color:var(--muted)">⏩ 시간이 남으면 <b>회사 버전</b>(동료와 해요체): 회의록 쓰기 · 발표 · 자료 찾기 · 도면 검토 → "제가 회의록을 쓰는 대신 발표는 민준 씨가 해 주세요."</p>
+
+    <p class="lead">다음: <b>Lesson 60 · 올해 알게 된 것(-다는 걸 알게 됐어요)</b>. 선생님 카드는 "두 개는 진짜, 하나는 거짓말" 게임이에요.</p>
+    <p class="lead" style="color:var(--warm)">수업 말하기 목표(대본 없이): ② 거래 협상에서 <b>질문 2개 이상 + -는 대신 제안 3번 이상</b>.<br>숙제는 6번 섹션(우리 집 연말·생일 습관 5~6문장) → 제출.</p>
+  </div>
+
+  <footer>Lesson 59 / 가족 이야기 ④ 우리 집 연말·생일 습관 · -는 대신 · 가족 이야기 시리즈 ④</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().replace(/\s+/g," ").replace(/[.?!]+$/,""); } // 띄어쓰기 정확 채점
+
+const VOCAB=[ // [예문, 영어]
+  ['<b>연말</b>에는 가족이 다 모여요. 소중한 시간이에요.','연말 = the end of the year, holiday season · 소중하다 (L47)'],
+  ['회사 <b>송년회</b>에서 동료들이랑 저녁을 먹었어요.','송년회 = year-end party'],
+  ['형이랑 트리를 예쁘게 <b>장식했어요</b>.','장식하다 = to decorate'],
+  ['친구들이랑 <b>선물 교환</b>을 했어요. 저는 양말을 받았어요.','선물 교환 = gift exchange'],
+  ['한국에서는 생일에 <b>미역국</b>을 먹어요.','미역국 = seaweed soup (birthday soup) · 미역국을 끓이다 = to make it'],
+  ['생일 케이크의 <b>촛불</b>을 껐어요.','촛불을 끄다 = to blow out the candles'],
+  ['눈을 감고 <b>소원</b>을 빌었어요.','소원을 빌다 = to make a wish'],
+  ['생일에는 가족이랑 식당에서 <b>외식해요</b>. 형이 맛집을 추천해 줬어요.','외식하다 = to eat out · 추천하다 (L50)'],
+  ['선물 대신 <b>손편지</b>를 썼어요. 직접 쓴 편지라서 더 기억에 남아요.','손편지 = handwritten letter · 직접 (L46)'],
+  ['<b>새해</b> 복 많이 받으세요! 올해도 건강 잘 챙기세요.','새해 = new year · 챙기다 (L58)']
+];
+const REVIEW=[ // [힌트, 앞, 정답(|), 뒤]
+  ['remember · 기억 + 나다','엄마가 해 주신 조언이 ','기억나요','.'],
+  ['Mom gave · 해 주다 + 높임','엄마가 ','해 주신',' 조언이 기억에 남아요.'],
+  ['if you don\'t try · 안 + 해 보다 + -(으)면','새로운 걸 ','안 해 보면',' 좋은지 몰라요.'],
+  ['become clearer + because · 분명하다','왜냐하면 제 취미가 더 ','분명해지기 때문이에요','.'],
+  ['don\'t feel like doing · 하기 싫다 + -아/어도','아무리 ','하기 싫어도',' 해 보는 게 좋대요.']
+];
+const ADV=[ // [힌트, 앞, 정답(|), 뒤]
+  ['사다','케이크를 ','사는 대신',' 집에서 직접 만들었어요.'],
+  ['만들다 · ㄹ 빠짐','올해는 음식을 ','만드는 대신',' 식당에서 외식했어요.'],
+  ['주다','비싼 선물을 ','주는 대신',' 손편지를 썼어요.'],
+  ['가다','송년회에 ','가는 대신',' 집에서 가족이랑 쉬었어요.'],
+  ['먹다','생일에 케이크를 ','먹는 대신',' 떡을 먹었어요.'],
+  ['놀다 · ㄹ 빠짐','연말에 밖에서 ','노는 대신',' 집에서 영화를 봤어요.'],
+  ['보다','텔레비전을 ','보는 대신',' 가족이랑 보드게임을 했어요.'],
+  ['요리하다 · 거래 "그 대신"','내가 ','요리하는 대신',' 형이 설거지해.'],
+  ['사다 · 거래 "그 대신"','형이 커피를 ','사는 대신',' 내가 케이크를 살게.'],
+  ['비싸다 · 형용사 -(으)ㄴ','이 빵집은 좀 ','비싼 대신',' 정말 맛있어요.']
+];
+const EXP=[ // [앞, 정답(|), 뒤, 힌트]
+  ['','연말','에는 가족이 다 모여요.','end of the year · 보기에서'],
+  ['회사에서 ','송년회','를 해서 동료들이랑 저녁을 먹었어요.','year-end party · 보기에서'],
+  ['형이랑 트리를 예쁘게 ','장식했어요','.','decorated · 보기에서'],
+  ['친구들이랑 ','선물 교환','을 했어요. 저는 양말을 받았어요.','gift exchange · 보기에서'],
+  ['한국에서는 생일에 ','미역국','을 먹어요.','seaweed soup · 보기에서'],
+  ['생일 케이크의 ','촛불','을 껐어요.','candles · 보기에서'],
+  ['눈을 감고 ','소원','을 빌었어요.','wish · 보기에서'],
+  ['생일에 집에서 요리하는 대신 식당에서 ','외식','했어요.','eat out · 보기에서']
+];
+const DLG=[ // 실전 대화 [앞, 정답, 뒤, 힌트]
+  ['올해는 ','외식하는 대신',' 집에서 같이 요리해요.','외식하다'],
+  ['케이크는 ','사는 대신',' 제가 직접 만들어 볼게요.','사다'],
+  ['그럼 내가 잡채를 ','만드는 대신',' 너는 설거지해.','만들다 · ㄹ 빠짐'],
+  ['올해는 비싼 선물을 ','주는 대신',' 손편지를 쓰자.','주다'],
+  ['이번에는 식당에 ','가는 대신',' 우리가 생일상을 차려 드리자.','가다'],
+  ['네가 미역국을 ','끓이는 대신',' 설거지는 내가 할게.','끓이다'],
+  ['동네 빵집 케이크가 좀 ','비싼 대신',' 진짜 맛있어.','비싸다 · 형용사']
+];
+function el(id){return document.getElementById(id);}
+VOCAB.forEach((p,i)=>el("vlist").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="ko"><span class="num">${i+1}.</span> ${p[0]}</div><div class="lbl" style="margin-left:22px">${p[1]}</div></div>`));
+
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+REVIEW.forEach((r,i)=>el("review").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+   <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${r[2]}" data-k="rv${i}">
+   <span class="ko">${r[3]}</span><span class="fb" id="fb_rv${i}"></span></div></div>`));
+ADV.forEach((a,i)=>el("adv").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${a[0]}]</span>
+   <span class="ko">${a[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${a[2]}" data-k="a${i}">
+   <span class="ko">${a[3]}</span><span class="fb" id="fb_a${i}"></span></div></div>`));
+EXP.forEach((e,i)=>el("exp").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${e[0]}</span>
+   ${IN} class="ans mid" data-type="exact" data-ans="${e[1]}" data-k="e${i}">
+   <span class="ko">${e[2]}</span><span class="lbl">[${e[3]}]</span><span class="fb" id="fb_e${i}"></span></div></div>`));
+DLG.forEach((d,i)=>el("dlgblank").insertAdjacentHTML("beforeend",
+  `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko">${d[0]}</span>
+   ${IN} class="ans mid" data-type="exact" data-ans="${d[1]}" data-k="d${i}">
+   <span class="ko">${d[2]}</span><span class="lbl">[${d[3]}]</span><span class="fb" id="fb_d${i}"></span></div></div>`));
+
+const KEY="lesson59_family_daesin";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; localStorage.setItem(KEY,JSON.stringify(store));
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function updateScore(){
+  let done=0,ok=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function toggleModel(id){ document.getElementById(id).classList.toggle("show"); }
+async function submitHw59(){
+  const ta=el("hwtext"), msg=el("hwmsg");
+  const t=ta.value.trim();
+  if(!t){ msg.textContent="내용을 적어 주세요."; msg.style.color="#dc2626"; return; }
+  msg.textContent="제출 중…"; msg.style.color="#6b7280";
+  try{
+    const res=await fetch("https://korean.songfamily.work/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ kind:"homework", title:"Lesson 59 · 가족 이야기 ④ 숙제", learner_name:null,
+        payload:{ lesson:"Lesson 59 · 가족 이야기 ④ 우리 집 연말·생일 습관(-는 대신)", text:t } })});
+    if(res.ok){ msg.textContent="✅ 제출됐어요! 첨삭은 숙제 페이지에서 볼 수 있어요."; msg.style.color="#0d9488"; ta.value=""; delete store.hw; localStorage.setItem(KEY,JSON.stringify(store)); }
+    else { msg.textContent="제출 실패: "+res.status; msg.style.color="#dc2626"; }
+  }catch(e){ msg.textContent="오류: "+e; msg.style.color="#dc2626"; }
+}
+function resetAll(){
+  if(!confirm("연습 답을 모두 지울까요?")) return;
+  localStorage.removeItem(KEY); for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+document.addEventListener("input",e=>{
+  if(e.target.dataset.k) check(e.target);
+  else if(e.target.id==="hwtext"){ store.hw=e.target.value; localStorage.setItem(KEY,JSON.stringify(store)); }
+});
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+if(store.hw) el("hwtext").value=store.hw; // 숙제 임시 저장 복원
+updateScore();
+</script>
+</body>
+</html>
