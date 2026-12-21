@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>복습 · Lessons 56–60</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;--teal:#0d9488;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  h2 .tag{font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:2px 9px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:210px;text-align:center;}
+  input.tiny{width:64px;text-align:center;font-size:17px;}
+  input.wide{width:300px;text-align:center;}
+  input.midw{width:200px;text-align:center;}
+  input.xwide{width:360px;text-align:center;}
+  @media(max-width:560px){input.wide,input.xwide{width:100%;}}
+  .hint{font-size:12.5px;color:var(--muted);margin-left:4px;}
+  h2 .tag.hot{background:var(--no);}
+  section.hot{border-color:#fecaca;background:#fffafa;}
+  .wrongx{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 3px;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head{border-color:#ccc;break-inside:avoid;}}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:14px;line-height:1.95;}
+  table.vv{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px;}
+  table.vv th,table.vv td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  table.vv th{background:#f3f4f6;}
+  .subh{font-size:14.5px;font-weight:700;margin:16px 0 4px;}
+  .hintbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:22px;}
+  .model{display:none;font-size:13.5px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin:6px 0 0 22px;}
+  .model.show{display:block;}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;margin:6px 0;}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;}
+  table.cmp th{background:#f8fafc;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>복습 · Lessons 56–60 <span class="sub">Review · 고친 말 다시 보기</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <a href="index.html" style="display:inline-block;margin-bottom:8px;color:var(--accent);text-decoration:none;font-size:13.5px">← 수업 홈</a>
+  <div class="head">
+    <h2>복습 목표 <span class="en">What we practice</span></h2>
+    <p class="lead">평가시험 56–60과 가족 이야기 숙제(반말 특강 · L56~60)를 반영한 복습이에요. 점수만 나오고 자유작문은 없어요. 한 번에 다 안 해도 돼요. 답은 저장돼요.</p>
+    <div class="note">
+      L56 <b>-던</b> · L57 <b>-(으)ㄹ 수밖에 없다</b> · L58 <b>아무리 -아/어도</b> · L59 <b>-는 대신</b> · L60 <b>-다는 걸 알게 됐어요</b> · 특강 <b>반말</b><br>
+      ✎ 띄어쓰기도 정확히 채점해요!
+    </div>
+    <div class="note" style="background:#fff1f2;color:#7f1d1d">
+      🔴 <b>집중 (평가시험 56–60 결과)</b>: 문법 25개, 반말 5개, 단어 20개는 <b>다 맞았어요!</b> 🎉 어려웠던 건 <b>숙제에서 고친 말</b>이에요. 그래서 이번에는 문장 전체를 다시 쓰는 대신 <b>고친 부분만</b> 써요. 모르면 <b>🃏 정답 카드</b>를 펼쳐서 이유를 읽고 써 보세요. 그리고 작문에서 나온 <b>아무리 + -아/어도</b>(-(으)면 아님), <b>-(으)ㄹ 수밖에</b>의 두 가지 뜻, <b>고맙다고 생각해요</b>도 다시 봐요.
+      <span class="en">(🇬🇧 Grammar, 반말 and vocabulary were all correct. The hard part was fixing your homework sentences, so this time you only write the corrected part, with an answer card if you need it. Also: 아무리 goes with -아/어도, the two meanings of -(으)ㄹ 수밖에, and 고맙다고 생각해요.)</span>
+    </div>
+  </div>
+
+  <section class="hot">
+    <h2><span class="tag hot">A</span> 숙제에서 고친 말 · 고친 부분만 <span class="en">Write only the corrected part · 🃏 answer cards</span></h2>
+    <p class="lead">[ ] 안에 틀렸던 말이 있어요. 빈칸에 <b>고친 말</b>만 쓰세요. 어려우면 🃏 카드를 펼쳐 보고, 이유를 읽은 다음 직접 써요.</p>
+    <div class="note" style="margin:8px 0 10px">
+      <b>📌 언제 '에', 언제 '때'?</b> <span style="color:var(--muted);font-size:12.5px">(Korean Grammar in Use 초급 · N 때 / -(으)ㄹ 때)</span><br>
+      <table class="cmp" style="margin-top:6px">
+        <tr><th style="width:34%">말</th><th style="width:26%">쓰는 것</th><th>예</th></tr>
+        <tr><td>오전 · 오후 · 아침 · 밤 · 요일 · 날짜 · 시각</td><td><b>에만</b></td><td>아침<b>에</b> · 밤<b>에</b> · 월요일<b>에</b> · 12월 31일<b>에</b> · 3시<b>에</b></td></tr>
+        <tr><td>저녁 · 점심 · 방학</td><td><b>에 · 때 둘 다</b> (뜻 같아요)</td><td>저녁<b>에</b> = 저녁<b>때</b> · 방학<b>에</b> = 방학 <b>때</b></td></tr>
+        <tr><td>명절 · 행사 (크리스마스 · 추석 · 생일)</td><td><b>에</b> = 그날 하루<br><b>때</b> = 그 무렵 (앞뒤 며칠)</td><td>크리스마스<b>에</b> = 12월 25일<br>크리스마스 <b>때</b> = 24 · 25 · 26일쯤</td></tr>
+        <tr><td>동사 · 형용사</td><td><b>-(으)ㄹ 때만</b></td><td>밥 먹을 <b>때</b> · 어릴 <b>때</b></td></tr>
+      </table>
+      <span class="en">🇬🇧 Times of day, days and dates take 에 (never 때). 저녁/점심/방학 can take either, same meaning. For holidays, 에 = that exact day, 때 = around that time. After verbs and adjectives, always -(으)ㄹ 때.</span>
+    </div>
+    <div id="sA"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">B</span> 헷갈리는 짝 <span class="en">에/때 · 아무리/-(으)면 · 수밖에 두 뜻 · 기억나요/기억해요 · 고마운/고맙다고 · 부치다/붙이다 · 시간/시절</span></h2>
+    <p class="lead">[ ] 안에서 골라 <b>그대로</b> 쓰세요.</p>
+    <p class="lead"><b>아무리</b>는 항상 <b>-아/어도</b>(아무리 봐도) · 만약은 <b>-(으)면</b>(매일 보면) · <b>-(으)ㄹ 수밖에</b> ① 다른 방법이 없어요 ② 당연해요 · <b>기억나요</b> 앞은 이/가, <b>기억해요</b> 앞은 을/를 · <b>고마운</b> + 명사 / <b>고맙다고</b> 생각해요</p>
+    <p class="lead">🇬🇧 아무리 always pairs with -아/어도. -(으)ㄹ 수밖에 = "no other choice" or "of course". 기억나요 takes 이/가, 기억해요 takes 을/를. 고마운 goes before a noun; "I think it's kind" = 고맙다고 생각해요.</p>
+    <div id="sB"></div>
+  </section>
+
+  <section class="hot">
+    <h2><span class="tag hot">C</span> 시험에서 고친 말 · 문장 다시 쓰기 <span class="en">Rewrite the whole sentence · 🃏 answer cards</span></h2>
+    <p class="lead">평가시험 읽기·작문에서 고친 문장이에요. <b>문장 전체</b>를 고쳐 쓰세요. 4개만 있어요!</p>
+    <div id="sC"></div>
+  </section>
+
+  <section>
+    <h2><span class="tag">단어</span> 뜻 고르기 <span class="en">Which meaning? · 영어로 쓰세요</span></h2>
+    <p class="lead">[ ] 안의 영어 중 맞는 뜻을 골라 <b>그대로</b> 쓰세요.</p>
+    <div id="sD"></div>
+  </section>
+
+  <section>
+    <h2><span class="tag">단어</span> 보기에서 고르기 <span class="en">L56–60 + 앞에서 본 단어</span></h2>
+    <p class="lead">보기에서 알맞은 말을 골라 <b>그대로</b> 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="exbox">보기: <b>끝까지</b> · <b>정보</b> · <b>소중한</b> · <b>양보했어요</b> · <b>적응하는</b> · <b>잔소리</b> · <b>그리워요</b> · <b>경험</b> · <b>송년회</b> · <b>의존하지</b> · <b>가까워졌어요</b></div>
+    <div id="sE"></div>
+  </section>
+
+  <section>
+    <h2><span class="tag">L56</span> 어린 시절 기억 <span class="en">-던</span></h2>
+    <div id="s56"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L57</span> 엄마의 어린 시절, 형과 나 <span class="en">-(으)ㄹ 수밖에 없다</span></h2>
+    <div id="s57"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L58</span> 엄마와 형이 해 준 조언 <span class="en">아무리 -아/어도</span></h2>
+    <div id="s58"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L59</span> 우리 집 연말·생일 습관 <span class="en">-는 대신</span></h2>
+    <div id="s59"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L60</span> 올해 알게 된 것 <span class="en">-다는 걸 알게 됐어요</span></h2>
+    <div id="s60"></div>
+  </section>
+  <section>
+    <h2><span class="tag">특강</span> 반말 · 형한테 <span class="en">요 빼기 · -자 · -아/어 줘 · 이야</span></h2>
+    <div id="sBM"></div>
+  </section>
+
+  <footer>복습 · Lessons 56–60 · 평가시험 56–60과 숙제에서 · 고친 말 다시 보기</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.?!]+$/,""); } // 띄어쓰기 정확 채점 · 영어는 대소문자 무시
+const SA=[ // 고친 부분만 [틀렸던 말, 앞, 정답, 뒤, 이유]
+  ['나의 → 반말 my','형, ','내',' 개인 정보를 어떻게 보호해야 돼?','반말에서 my = 내 (나의는 글에서 쓰는 말)'],
+  ['보호해? → how should I…?','형, 내 개인 정보를 어떻게 ','보호해야 돼|보호해야 해','?','how should I…? = -아/어야 돼?'],
+  ['집을 기억나요','게임에서 제가 짓던 ','집이',' 기억나요.','기억나다 앞에는 이/가 (을/를은 기억해요)'],
+  ['떡볶이었대요','엄마가 어릴 때 좋아하던 음식은 ','떡볶이였대요','.','받침 없는 말 + 이었 → 였 (마인크래프트였어요처럼)'],
+  ['안오면 · 띄어쓰기','한 시간 뒤에 친구가 ','안 오면',' 메모를 남겼대요.','안 + 동사는 띄어 써요'],
+  ['매모 · memo','친구한테 ','메모','를 남겼대요.','memo의 e = ㅔ (e는 ㅐ가 아니에요, L35)'],
+  ['게시판에서 부쳤대요','메모를 써서 ','게시판에 붙였대요','.','붙이다 = stick/post, 부치다 = send by mail · 붙이는 곳은 에'],
+  ['시간이었어요 · a time in history','그때는 스마트 시계가 없었던 ','시절','이었어요.','시간 = hours, clock time · 그런 때 = 시절'],
+  ['기억에 나요','엄마가 해 주신 조언이 ','기억나요|기억에 남아요','.','기억나요 / 기억에 남아요 중 하나만'],
+  ['아무리 … 안 해도 · if you don’t try','새로운 것을 안 ','해 보면|하면',' 좋은지 몰라요.','아무리 = no matter how · 만약 = -(으)면'],
+  ['분명해요 · because + become','왜냐하면 제 취미가 더 ','분명해지기 때문이에요|분명해지거든요','.','왜냐하면 … -기 때문이에요 · become clearer = 분명해지다'],
+  ['밤때','우리 집은 12월 31일 ','밤에',' 불꽃놀이를 봐요.','아침 · 밤 · 요일 · 날짜는 에만 써요 → 밤에 · 위 📌 표 첫째 줄'],
+  ['불꽃노리','12월 31일에는 ','불꽃놀이','를 봐요.','놀다 → 놀이 (놀이터처럼)'],
+  ['새해로 가면','12시가 지나서 ','새해가 되면',' 다 같이 인사해요.','새해는 가는 게 아니라 되는 거예요: 새해가 되다'],
+  ['티비에 · on TV','올해는 ','티비로|TV로',' 불꽃놀이를 보는 대신 볼 드롭을 볼 거예요.','도구·방법은 (으)로'],
+  ['읽고 싶어요 · 목표는 …','내년 목표는 한국 책을 ','읽는 거예요','.','목표는 … -는 거예요']
+];
+const SB=[ // 짝 [선택지, 앞, 정답, 뒤]
+  ['봐도 / 보면 · 아무리','아무리 트리비아를 ','봐도',' 잘 못해요.'],
+  ['봐도 / 보면 · 매일 하면','트리비아를 매일 ','보면',' 잘하게 될 거예요.'],
+  ['찾아도 / 찾으면 · 아무리','아무리 ','찾아도',' 열쇠가 없어요.'],
+  ['다른 방법이 없어요 / 당연해요','"휴대폰이 없어서 공중전화를 쓸 수밖에 없었어요." → ','다른 방법이 없어요',''],
+  ['다른 방법이 없어요 / 당연해요','"형은 매일 연습하니까 잘할 수밖에 없어요." → ','당연해요',''],
+  ['연습할 수밖에 / 잘할 수밖에 · 다른 방법이 없어요','저는 트리비아를 잘 못해요. 그래서 더 많이 ','연습할 수밖에',' 없어요.'],
+  ['가 / 를 · 기억나요','어릴 때 학교에서 하던 트리비아','가',' 기억나요.'],
+  ['가 / 를 · 기억해요','저는 그 노래','를',' 기억해요.'],
+  ['고마운 / 고맙다고 · 생각해요','저는 지금 그 말이 ','고맙다고',' 생각해요.'],
+  ['고마운 / 고맙다고 · 명사 앞','엄마의 ','고마운',' 말이 기억에 남아요.'],
+  ['부쳤어요 / 붙였어요 · 우편','할머니께 편지를 ','부쳤어요','.'],
+  ['부쳤어요 / 붙였어요 · 벽에','가족사진을 벽에 ','붙였어요','.'],
+  ['시간 / 시절 · 두 시간','숙제를 두 ','시간',' 동안 했어요.'],
+  ['시간 / 시절 · 어린','어린 ','시절','이 그리워요.'],
+  ['에 / 때 · 날짜','저는 12월 31일','에',' 불꽃놀이를 봐요.'],
+  ['에 / 때 · 그 무렵 (앞뒤 며칠)','크리스마스 ','때',' 쇼핑을 많이 해요.'],
+  ['에 / 때 · 동사 뒤','밥 먹을 ','때',' 텔레비전을 봐요.'],
+  ['에 / 때 · 요일 + 아침','토요일 아침','에',' 클라리넷을 연습해요.']
+];
+const SC=[ // 문장 다시 쓰기 [틀린 문장, 정답, 이유]
+  ['저는 그 말을 지금 고마운 생각해요','저는 지금 그 말이 고마워요|저는 그 말이 지금 고마워요|저는 지금 그 말이 고맙다고 생각해요|저는 그 말이 고맙다고 생각해요|저는 그 말을 지금 고맙다고 생각해요','고마운 + 명사 · I think it’s … = -다고 생각해요 (L47) · 또는 그냥 고마워요'],
+  ['아무리 트리비아를 보면 잘 못해요','아무리 트리비아를 봐도 잘 못해요','아무리 + -아/어도 (-(으)면 X)'],
+  ['그래서 내년에는 트리비아를 잘할 수밖에 없어요 (뜻: 더 연습해야 해요)','그래서 내년에는 더 많이 연습할 수밖에 없어요|그래서 내년에는 트리비아를 더 많이 연습할 수밖에 없어요|그래서 내년에는 트리비아를 연습할 수밖에 없어요|그래서 내년에는 더 연습할 수밖에 없어요','잘할 수밖에 = 당연히 잘해요 · 해야 하는 행동(연습하다) + 수밖에'],
+  ['어릴 때 학교에서 하던 트리비아 기억나요 (쓸 때)','어릴 때 학교에서 하던 트리비아가 기억나요','쓸 때는 기억나요 앞에 이/가를 넣어요']
+];
+const SD=[ // 뜻 고르기 [선택지, 앞, 정답(영어), 뒤]
+  ['to inherit / to borrow','물려받다 = ','to inherit',''],
+  ['to give way / to apologize','양보하다 = ','to give way',''],
+  ['nagging / praise','잔소리 = ','nagging',''],
+  ['to overdo it / to be lazy','무리하다 = ','to overdo it',''],
+  ['it’s no use / it’s easy','소용없다 = ','it’s no use|it\'s no use',''],
+  ['to save / to spend','아끼다 = ','to save',''],
+  ['to realize / to forget','깨닫다 = ','to realize',''],
+  ['honest / careful','솔직하다 = ','honest',''],
+  ['allowance / salary','용돈 = ','allowance',''],
+  ['to make a wish / to give a gift','소원을 빌다 = ','to make a wish','']
+];
+const SE=[ // 보기 [힌트, 앞, 정답, 뒤]
+  ['gave way','형이 먼저 하고 싶어 해서 제가 ','양보했어요','.'],
+  ['nagging','엄마의 "일찍 자!"는 ','잔소리',' 같지만 다 도움이 돼요.'],
+  ['information · L53','인터넷 ','정보','는 출처를 꼭 확인해야 해요.'],
+  ['rely on · L51','번역기에 너무 ','의존하지',' 마세요.'],
+  ['miss','어릴 때 먹던 엄마 김밥이 가끔 ','그리워요','.'],
+  ['year-end party','회사 ','송년회','에서 동료들이랑 저녁을 먹었어요.'],
+  ['to the end','영화가 좀 지루했지만 ','끝까지',' 봤어요.'],
+  ['got closer','한국어로 대화를 나누면서 형이랑 더 ','가까워졌어요','.'],
+  ['experience · L54','바닷가에 간 건 정말 좋은 ','경험','이었어요.'],
+  ['precious · L47','가족과 보낸 ','소중한',' 시간을 평생 기억할 거예요.']
+];
+const S56=[
+  ['다니다','제가 ','다니던',' 초등학교는 바닷가 근처였어요.'],
+  ['타다','형이 ','타던',' 자전거를 제가 물려받았어요.'],
+  ['듣다 · ㄷ 그대로','제가 어릴 때 자주 ','듣던',' 노래가 그리워요.']
+];
+const S57=[
+  ['참다 · 그때','배가 고팠지만 회의 중이라서 ','참을 수밖에 없었어요','.'],
+  ['물려받다 · 그때','막내라서 형 옷을 ','물려받을 수밖에 없었어요','.'],
+  ['적응하다 · 앞으로','새 프로그램을 쓰게 됐으니까 다들 ','적응할 수밖에 없을 거예요','.']
+];
+const S58=[
+  ['힘들다','아무리 ','힘들어도',' 끝까지 해 봐요.'],
+  ['피곤하다','아무리 ','피곤해도',' 밥은 챙겨 먹어.'],
+  ['찾다 · 그때','어제 아무리 ','찾아도',' 비밀번호가 생각이 안 났어요.']
+];
+const S59=[
+  ['외식하다','올해는 ','외식하는 대신|외식하는 대신에',' 집에서 같이 요리해요.'],
+  ['놀다 · ㄹ 빠짐','밖에서 ','노는 대신|노는 대신에',' 집에서 쉬었어요.'],
+  ['좁다 · 형용사','우리 동네 카페는 좀 ','좁은 대신|좁은 대신에',' 커피가 정말 맛있어요.']
+];
+const S60=[
+  ['중요하다 · 형용사','목표보다 꾸준히 하는 게 더 ','중요하다는 걸|중요하다는 것을',' 알게 됐어요.'],
+  ['늘다 · ㄹ 빠짐','매일 연습하면 실력이 ','는다는 걸|는다는 것을',' 알게 됐어요.'],
+  ['과일 · 명사','토마토가 원래 ','과일이라는 걸|과일이라는 것을',' 알게 됐어요.']
+];
+const SBM=[
+  ['같이 가요 → 제안','형, 주말에 공원에 같이 ','가자','.'],
+  ['도와주세요 → 부탁','형, 이것 좀 ','도와줘|도와 줘','.'],
+  ['회사원이에요 → 반말','나 이제 학생 아니야. ','회사원이야','.']
+];
+
+function el(id){return document.getElementById(id);}
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+function card(k, ans, why){
+  return `<button class="hintbtn" onclick="document.getElementById('c_${k}').classList.toggle('show')">🃏 정답 카드</button><div class="model" id="c_${k}"><b>${ans.split("|")[0]}</b>`+(why?`<br><span style="color:var(--muted)">💡 ${why}</span>`:"")+`</div>`;
+}
+function renderFill(arr, cid, kp){
+  arr.forEach((r,i)=>el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+     <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${r[2]}" data-k="${kp}${i}">
+     <span class="ko">${r[3]}</span><span class="fb" id="fb_${kp}${i}"></span></div>`+(r[4]?card(kp+i,r[2],r[4]):"")+`</div>`));
+}
+function renderFix(arr, cid, kp, cls){
+  arr.forEach((r,i)=>el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="ko"><span class="wrongx">✗ ${r[0]}</span> →</span>
+     ${IN} class="ans ${cls||'wide'}" data-type="exact" data-ans="${r[1]}" data-k="${kp}${i}">
+     <span class="fb" id="fb_${kp}${i}"></span></div>`+(r[2]?card(kp+i,r[1],r[2]):"")+`</div>`));
+}
+renderFill(SA,"sA","fa");
+renderFill(SB,"sB","fb");
+renderFix(SC,"sC","fc","xwide");
+renderFill(SD,"sD","fd");
+renderFill(SE,"sE","fe");
+renderFill(S56,"s56","a");
+renderFill(S57,"s57","b");
+renderFill(S58,"s58","c");
+renderFill(S59,"s59","d");
+renderFill(S60,"s60","e");
+renderFill(SBM,"sBM","g");
+
+const KEY="review15_5660_v1";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; localStorage.setItem(KEY,JSON.stringify(store));
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function updateScore(){
+  let done=0,ok=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function resetAll(){
+  if(!confirm("복습 답을 모두 지울까요?")) return;
+  localStorage.removeItem(KEY); for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+document.addEventListener("input",e=>{ if(e.target.dataset.k) check(e.target); });
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+updateScore();
+</script>
+</body>
+</html>
