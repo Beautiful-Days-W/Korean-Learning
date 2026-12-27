@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>종합 점검 ③ · Lessons 41–60</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;--teal:#0d9488;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  h2 .tag{font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:2px 9px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:210px;text-align:center;}
+  input.tiny{width:64px;text-align:center;font-size:17px;}
+  input.wide{width:300px;text-align:center;}
+  input.midw{width:200px;text-align:center;}
+  input.xwide{width:360px;text-align:center;}
+  @media(max-width:560px){input.wide,input.xwide{width:100%;}}
+  .hint{font-size:12.5px;color:var(--muted);margin-left:4px;}
+  h2 .tag.hot{background:var(--no);}
+  section.hot{border-color:#fecaca;background:#fffafa;}
+  .wrongx{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 3px;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head{border-color:#ccc;break-inside:avoid;}}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:14px;line-height:1.95;}
+  table.vv{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px;}
+  table.vv th,table.vv td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  table.vv th{background:#f3f4f6;}
+  .subh{font-size:14.5px;font-weight:700;margin:16px 0 4px;}
+  .hintbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:22px;}
+  .model{display:none;font-size:13.5px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin:6px 0 0 22px;}
+  .model.show{display:block;}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;margin:6px 0;}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;}
+  table.cmp th{background:#f8fafc;font-weight:700;}
+</style>
+<style>
+  .submitbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;margin-top:18px;}
+  .submitbox label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
+  .submitbox input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;width:200px;}
+  .bigbtn{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:13px 26px;margin-top:14px;background:var(--accent);color:#fff;}
+  .bigbtn:disabled{opacity:.5;}
+  .msg{margin-top:12px;font-size:14px;font-weight:600;} .msg.ok{color:var(--ok);} .msg.no{color:#dc2626;}
+  .recap{background:var(--accent-soft);border-radius:10px;padding:9px 12px;font-size:14px;margin:4px 0 10px;}
+  .recap .en{display:block;font-size:12.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>종합 점검 ③ · Lessons 41–60 <span class="sub">Check-up · 최근에 배운 것 다시 보기</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <a href="index.html" style="display:inline-block;margin-bottom:8px;color:var(--accent);text-decoration:none;font-size:13.5px">← 수업 홈</a>
+  <div class="head">
+    <h2>점검 목표 <span class="en">What we check</span></h2>
+    <p class="lead">60과까지 왔어요! 🎉 잠깐 멈춰서 처음 배운 것을 다시 봐요. ①1–20과, ②21–40과는 끝났어요! 이번이 마지막 <b>③41–60과</b>예요. 다 하면 다음은 <b>1–60과 정리</b>예요.</p>
+    <div class="note">
+      오래전에 배운 거라 <b>틀려도 괜찮아요.</b> 결과를 보고 정리 문제를 만들어요.<br>
+      섹션마다 <b>📌 짧은 정리</b>가 있어요. 먼저 읽고 풀어요. 답은 모두 <b>한 칸만</b> 써요.<br>
+      ✎ 띄어쓰기도 채점해요. 한 번에 다 안 해도 돼요. 답은 저장돼요. 다 하면 맨 아래에서 <b>제출</b>해 주세요.
+      <span class="en">(🇬🇧 A check-up of Lessons 41–60. Read the 📌 recap first, then fill one blank per item. Mistakes are fine; the results shape the final 1–60 review. Submit at the bottom.)</span>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="tag">L41–45</span> 가을 · 변화 · 감탄 · 계획 · 비교 <span class="en">-아/어지다 · -네요 · -(으)ㄹ까 해요 · -기 쉬워요 · N과/와 달리</span></h2>
+    <div class="recap">📌 변화 예: 길어<b>졌어요</b> (이미) · 길어<b>지고 있어요</b> (바뀌는 중) · 지금 보고 감탄 예: 맛있<b>네요</b>! · 아직 생각 중 예: <b>살까 해요</b> · 그런 일이 많아요 예: 잊어버리<b>기 쉬워요</b> · 다른 점 예: 여름<b>과 달리</b> · 같은 점 예: 봄<b>처럼</b><span class="en">🇬🇧 -아/어지다 = become · -네요 = wow (seeing it now) · -(으)ㄹ까 해요 = I’m thinking of · -기 쉬워요 = it’s easy to (happen) · N과/와 달리 = unlike N · N처럼 = like N</span></div>
+    <div id="s1"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L46–48</span> 취미 · 내 생각 · 만약에 <span class="en">-는 것 · -기 시작하다 · -다고 생각해요 · 만약 -다면</span></h2>
+    <div class="recap">📌 동사를 명사처럼 예: 요리하<b>는 거예요</b> · 짧게 <b>게 · 걸</b> · 시작 예: 배우<b>기 시작했어요</b> · 내 생각 형용사 예: 어렵<b>다고</b> 생각해요 · 동사 예: 먹<b>는다고</b> · 만약 예: 비가 온<b>다면</b> · 지난 일 상상 예: 일찍 일어<b>났다면</b><span class="en">🇬🇧 -는 것/거/게/걸 = doing (as a noun) · -기 시작했어요 = started to · -다고 생각해요 = I think that · 만약 -ㄴ/는다면 = if (imagine) · -았/었다면 = if I had</span></div>
+    <div id="s2"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L49–50</span> 영화 · 꾸미기 · 추천 <span class="en">-는 / -(으)ㄴ / -(으)ㄹ + 명사 · -(으)ㄹ 만해요</span></h2>
+    <div class="recap">📌 명사 꾸미기: 지금 <b>-는</b> (먹는 빵) · 지난 일 <b>-(으)ㄴ</b> (먹은 빵) · 앞으로 <b>-(으)ㄹ</b> (먹을 빵) · 추천 예: 읽<b>을 만해요</b> · 명사 앞 예: 먹<b>을 만한</b> 음식<span class="en">🇬🇧 Verb + noun: -는 (now), -(으)ㄴ (past), -(으)ㄹ (future) · -(으)ㄹ 만해요 = worth doing · -(으)ㄹ 만한 + noun</span></div>
+    <div id="s3"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L51–53</span> AI 시리즈 ① · 바뀐 생활 · 가능성 · 필요 <span class="en">-게 되다 · -(으)ㄹ지도 몰라요 · -(으)ㄹ 필요가 있어요/없어요</span></h2>
+    <div class="recap">📌 상황이 바뀌어서 예: 이사하<b>게 됐어요</b> · 앞으로 예: 만나<b>게 될 거예요</b> · 형용사 변화는 <b>-아/어지다</b> · 가능성 예: 비가 <b>올지도</b> 몰라요 · 이미 일어난 일 예: 벌써 <b>떠났을지도</b> · 해야 할 이유 예: 물어볼 <b>필요가 있어요</b> · 안 해도 돼요 = <b>필요가 없어요</b><span class="en">🇬🇧 -게 됐어요 = ended up (the situation changed) · -(으)ㄹ지도 몰라요 = might · -았/었을지도 = might have · -(으)ㄹ 필요가 있어요/없어요 = need to / no need to</span></div>
+    <div id="s4"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L54–55</span> AI 시리즈 ② · 비교 · 목표 <span class="en">-는 반면에 · -(으)려면</span></h2>
+    <div class="recap">📌 반대 비교 동사 예: 자<b>는 반면에</b> · 형용사 예: 비싼 <b>반면에</b> · 두 쪽에 <b>은/는</b> · 목표 + 필요한 것 예: 살을 빼<b>려면</b> 운동해야 해요 · 그때 <b>-(으)면</b> / 목표 <b>-(으)려면</b><span class="en">🇬🇧 -는 반면에 = whereas (verb -는, adjective -(으)ㄴ) · put 은/는 on both sides · -(으)려면 = in order to (goal) · -(으)면 = when/if</span></div>
+    <div id="s5"></div>
+  </section>
+  <section>
+    <h2><span class="tag">L56–60</span> 가족 이야기 · 반말 <span class="en">-던 · -(으)ㄹ 수밖에 없다 · 아무리 -아/어도 · -는 대신 · -다는 걸 알게 됐어요 · 반말</span></h2>
+    <div class="recap">📌 예전에 계속 예: 자주 가<b>던</b> 가게 · 다른 방법이 없어요 예: 걸을 <b>수밖에 없었어요</b> · 아무리 예: 아무리 추<b>워도</b> · 대신 예: 버스를 타<b>는 대신</b> · 알게 됐어요 예: 쉽<b>다는 걸</b> · 반말 제안 예: 놀<b>자</b><span class="en">🇬🇧 -던 = used to (back then) · -(으)ㄹ 수밖에 없다 = had no choice but · 아무리 -아/어도 = no matter how · -는 대신 = instead of · -다는 걸 알게 됐어요 = I learned that · 반말 -자 = let’s</span></div>
+    <div id="s6"></div>
+  </section>
+  <section class="hot">
+    <h2><span class="tag hot">짝</span> 헷갈리는 짝 <span class="en">-아/어지다/-게 되다 · -네요/-더라고요 · 숨다/숨기다 · 모이다/모으다 · 려면/라면 · 이에요/예요</span></h2>
+    <div class="recap">📌 형용사 변화 <b>-아/어지다</b> / 동사 변화 <b>-게 되다</b> · 지금 눈앞 <b>-네요</b> / 다녀와서 <b>-더라고요</b> · 을/를이 있으면 숨기다 · 모으다 (사람이 함) · 이/가면 숨다 · 모이다 (저절로) · 목표는 <b>-(으)려면</b> · 받침 있으면 <b>이에요</b>, 없으면 <b>예요</b><span class="en">🇬🇧 These pairs came up in your homework and tests from Lessons 41–60. Pick one from [ ] and write it exactly.</span></div>
+    <div id="sP"></div>
+  </section>
+
+  <section>
+    <h2><span class="tag">단어</span> 보기에서 고르기 <span class="en">Words from L41–60</span></h2>
+    <p class="lead">영어 뜻을 보고 보기에서 골라 <b>그대로</b> 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="exbox">보기: <b>경치</b> · <b>개인 정보</b> · <b>흉내</b> · <b>타깃</b> · <b>외식</b> · <b>추억</b> · <b>꾸준히</b> · <b>실력</b> · <b>의존하지</b> · <b>환절기</b> · <b>출처</b></div>
+    <div id="sW"></div>
+  </section>
+
+  <div class="submitbox">
+    <label for="name">이름 <span style="font-weight:400;color:var(--muted)">Name</span></label>
+    <input id="name" value="" placeholder="이름">
+    <div><button class="bigbtn" id="submitBtn" onclick="submitTest()">✅ 제출하기</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <footer>종합 점검 ③ · Lessons 41–60 · 다음: 1–60 정리</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.?!]+$/,""); }
+const API_BASE="https://korean.songfamily.work";
+const SECS=[["s1", [["L41 · 춥다 · 이미 바뀌었어요", "날씨가 많이 ", "추워졌어요", "."], ["L41 · 짧다 · 지금 바뀌는 중", "해가 점점 ", "짧아지고 있어요", "."], ["L42 · 멋있다 · 지금 보고 감탄", "와, 경치가 정말 ", "멋있네요", "!"], ["L42 · 멀다 · 지금 감탄 (ㄹ 빠짐)", "걸어 보니까 생각보다 ", "머네요", "!"], ["L43 · 가다 · 아직 생각 중", "이번 주말에 공원에 ", "갈까 해요", "."], ["L44 · 넘어지다 · 그런 일이 많아요", "길이 미끄러워서 ", "넘어지기 쉬워요", "."], ["L45 · 한국 · 다른 점", "캐나다는 한국", "과", " 달리 가을이 짧아요."], ["L45 · 서울 · 같은 점", "이 도시도 서울", "처럼", " 단풍이 예뻐요."]]], ["s2", [["L46 · 가꾸다 · 취미", "제 취미는 정원을 ", "가꾸는 거예요|가꾸는 것이에요", "."], ["L46 · 불다 · 시작 (ㄹ 그대로)", "작년부터 클라리넷을 다시 ", "불기", " 시작했어요."], ["L46 · 보다 · 짧게 (을/를)", "저는 영화를 ", "보는 걸|보는 것을", " 좋아해요."], ["L47 · 중요하다 · 형용사", "저는 시간이 돈보다 더 ", "중요하다고", " 생각해요."], ["L47 · 가다 · 동사 · 지금", "저는 시간이 너무 빨리 ", "간다고", " 생각해요."], ["L48 · 살다 · 만약 · 동사", "만약 제가 한국에 ", "산다면", " 매일 한국 음식을 먹을 거예요."], ["L48 · 저는 / 제가 · 만약", "만약 ", "제가", " 의사라면 사람들을 많이 도와줄 거예요."], ["L48 · 배우다 · 만약 · 지난 일", "만약 어릴 때 피아노를 ", "배웠다면", " 지금 잘 칠 거예요."]]], ["s3", [["L49 · 웃다 · 늘 · 꾸미기", "기쁨이는 늘 ", "웃는", " 감정이에요."], ["L49 · 보다 · 지금 · 꾸미기", "지금 ", "보는", " 영화가 정말 재미있어요."], ["L49 · 사다 · 어제 · 꾸미기", "어제 ", "산", " 표를 잃어버렸어요."], ["L49 · 만나다 · 내일 · 꾸미기", "내일 ", "만날", " 친구는 고등학교 친구예요."], ["L50 · 보다 · 추천", "이 영화는 두 번 ", "볼 만해요", "."], ["L50 · 가 보다 · 추천 + 명사", "이 동네에서 ", "가 볼 만한", " 곳이 어디예요?"]]], ["s4", [["L51 · 쓰다 · 상황이 바뀌어서 · 이미", "회사에서 인공지능을 ", "쓰게 됐어요", "."], ["L51 · 일하다 · 앞으로", "앞으로 로봇하고 같이 ", "일하게 될 거예요", "."], ["L51 · 편하다 · 형용사 · 이미 바뀜", "인공지능 덕분에 일이 ", "편해졌어요", "."], ["L52 · 있다 · 가능성 · 지금", "형은 지금 회의실에 ", "있을지도", " 몰라요."], ["L52 · 쓰다 · 가능성 · 이미 일어난 일", "이 글은 챗봇이 ", "썼을지도", " 몰라요."], ["L53 · 확인하다 · 해야 할 이유", "뉴스를 공유하기 전에 사실인지 ", "확인할 필요가 있어요", "."], ["L53 · 걱정하다 · 안 해도 돼요", "작은 실수예요. ", "걱정할 필요가 없어요", "."]]], ["s5", [["L54 · 빠르다 · 형용사", "인공지능은 ", "빠른 반면에", " 사람은 느려요."], ["L54 · 일하다 · 동사 · 지금", "인공지능은 밤에도 ", "일하는 반면에", " 사람은 자야 해요."], ["L54 · 두 쪽 비교", "사람", "은", " 감정이 있는 반면에 인공지능은 감정이 없어요."], ["L55 · 되다 · 목표", "의사가 ", "되려면", " 공부를 오래 해야 해요."], ["L55 · 받다 · 목표", "할인을 ", "받으려면", " 회원증이 있어야 해요."], ["L55 · 가면 / 가려면 · 목표", "공항에 ", "가려면", " 기차를 타세요."]]], ["s6", [["L56 · 다니다 · 예전에 계속", "제가 어릴 때 ", "다니던", " 초등학교는 바닷가 근처였어요."], ["L57 · 기다리다 · 다른 방법 없음 · 그때", "버스가 안 와서 30분을 ", "기다릴 수밖에 없었어요", "."], ["L58 · 바쁘다 · 아무리", "아무리 ", "바빠도", " 밥은 챙겨 먹어요."], ["L59 · 사다 · 대신", "케이크를 ", "사는 대신|사는 대신에", " 집에서 만들었어요."], ["L60 · 재미있다 · 형용사 · 알게 됐어요", "철학이 생각보다 ", "재미있다는 걸|재미있다는 것을", " 알게 됐어요."], ["반말 · 먹다 · 같이 하자고 제안", "형, 저녁 같이 ", "먹자", "!"]]], ["sP", [["바빠졌어요 / 바쁘게 됐어요 · 형용사", "요즘 회사 일이 ", "바빠졌어요", "."], ["알아졌어요 / 알게 됐어요 · 동사", "그 사실을 어제 ", "알게 됐어요", "."], ["예쁘네요 / 예쁘더라고요 · 지금 눈앞에서", "(단풍 앞에서) 와, 정말 ", "예쁘네요", "!"], ["숨었어요 / 숨겼어요 · 선물을", "형이 선물을 침대 밑에 ", "숨겼어요", "."], ["모였어요 / 모았어요 · 가족이", "설날에 가족이 다 ", "모였어요", "."], ["잘하려면 / 잘하라면 · 목표", "한국어를 ", "잘하려면", " 매일 말해 봐야 해요."], ["이에요 / 예요", "제 취미는 클라리넷 연주", "예요", "."]]], ["sW", [["skill level", "한국어 ", "실력", "이 많이 늘었어요."], ["imitate", "인공지능은 사람 말을 ", "흉내", " 낼 수 있어요."], ["source", "정보의 ", "출처", "를 꼭 확인해야 해요."], ["eating out", "이번 주말에는 가족이랑 ", "외식", "을 했어요."], ["change of seasons", "", "환절기", "에는 감기에 걸리기 쉬워요."], ["view · scenery", "산 위에서 본 ", "경치", "가 정말 멋있었어요."], ["steadily", "매일 ", "꾸준히", " 연습하면 늘어요."], ["rely on", "인공지능에 너무 ", "의존하지", " 마세요."], ["memories", "형이랑 같이 놀던 ", "추억", "이 많아요."], ["personal information", "인터넷에 ", "개인 정보", "를 올리지 마세요."]]]];
+function el(id){return document.getElementById(id);}
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+function esc(s){return s.replace(/"/g,"&quot;");}
+SECS.forEach(([cid,arr])=>arr.forEach((r,i)=>{
+  const k=cid+"_"+i, q=(r[0].split(" · ")[0].match(/^L\d+/)?r[0].split(" · ")[0]:cid.replace("s",""))+"-"+(i+1)+" "+r[2].split("|")[0];
+  el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+     <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${esc(r[2])}" data-k="${k}" data-q="${esc(q)}">
+     <span class="ko">${r[3]}</span><span class="fb" id="fb_${k}"></span></div></div>`);
+}));
+const KEY="checkup3_4160_v1";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function scored(){
+  let total=0,ok=0,done=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ total++; const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  return {total,ok,done};
+}
+function updateScore(){
+  const {ok,done}=scored();
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function resetAll(){
+  if(!confirm("답을 모두 지울까요?")) return;
+  try{localStorage.removeItem(KEY);}catch(e){} for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+async function submitTest(){
+  const name=el("name").value.trim(), msg=el("msg"), btn=el("submitBtn");
+  const {total,ok}=scored();
+  const payload={ "점수": `정답 ${ok} / 총 ${total}` };
+  document.querySelectorAll("[data-k]").forEach(e=>{ payload[e.dataset.q||e.dataset.k]=e.value.trim(); });
+  btn.disabled=true; msg.className="msg"; msg.textContent="제출 중…";
+  try{
+    const res=await fetch(API_BASE+"/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ kind:"assessment", title:"종합 점검 ③ Lessons 41–60", learner_name:name||null, payload })});
+    if(res.ok){ msg.className="msg ok"; msg.textContent=`✅ 제출됐어요! (${payload["점수"]})`; }
+    else { msg.className="msg no"; msg.textContent="제출 실패: "+res.status; }
+  }catch(e){ msg.className="msg no"; msg.textContent="오류: "+e; }
+  btn.disabled=false;
+}
+document.addEventListener("input",e=>{ if(e.target.dataset.k) check(e.target); });
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+updateScore();
+</script>
+</body>
+</html>
