@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1–60 정리 · Lessons 1–60</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;
+    --accent:#2563eb;--accent-soft:#eff4ff;--ok:#0d9488;--no:#dc2626;--warm:#9a3412;--warm-soft:#fff7ed;--teal:#0d9488;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 18px 120px;}
+  .bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 30px;margin:0 -18px 24px;}
+  .bar h1{font-size:18px;margin:0;flex:1;min-width:160px;line-height:1.4;padding-left:12px;}
+  .bar .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  #score{font-size:13px;color:var(--ok);font-weight:700;}
+  .btn{font:inherit;font-size:13px;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--ink);}
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;}
+  .head .note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#334155;margin-top:10px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+  h2{font-size:17px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  h2 .en{font-size:12.5px;color:var(--muted);font-weight:500;}
+  h2 .tag{font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:2px 9px;}
+  p.lead{font-size:14.5px;color:#374151;margin:6px 0;}
+  .drill{padding:10px 0;border-top:1px dashed var(--line);}
+  .drill:first-of-type{border-top:none;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .num{font-weight:700;color:var(--accent);}
+  .ko{font-size:16px;}
+  .lbl{font-size:13px;color:var(--muted);}
+  input.ans{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;}
+  input.mid{width:210px;text-align:center;}
+  input.tiny{width:64px;text-align:center;font-size:17px;}
+  input.wide{width:300px;text-align:center;}
+  input.midw{width:200px;text-align:center;}
+  input.xwide{width:360px;text-align:center;}
+  @media(max-width:560px){input.wide,input.xwide{width:100%;}}
+  .hint{font-size:12.5px;color:var(--muted);margin-left:4px;}
+  h2 .tag.hot{background:var(--no);}
+  section.hot{border-color:#fecaca;background:#fffafa;}
+  .wrongx{color:var(--no);font-weight:700;background:#fee2e2;border-radius:3px;padding:0 3px;}
+  input.ans:focus{outline:none;border-color:var(--accent);background:var(--accent-soft);}
+  .fb{font-size:14px;font-weight:700;min-width:22px;}
+  .fb.ok{color:var(--ok);} .fb.no{color:var(--no);font-size:13px;}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px;}
+  @media print{.bar{display:none;}body{background:#fff;}section,.head{border-color:#ccc;break-inside:avoid;}}
+  .exbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:14px;line-height:1.95;}
+  table.vv{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px;}
+  table.vv th,table.vv td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  table.vv th{background:#f3f4f6;}
+  .subh{font-size:14.5px;font-weight:700;margin:16px 0 4px;}
+  .hintbtn{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:22px;}
+  .model{display:none;font-size:13.5px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin:6px 0 0 22px;}
+  .model.show{display:block;}
+  table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;margin:6px 0;}
+  table.cmp th,table.cmp td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;}
+  table.cmp th{background:#f8fafc;font-weight:700;}
+</style>
+<style>
+  .submitbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;margin-top:18px;}
+  .submitbox label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
+  .submitbox input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;width:200px;}
+  .bigbtn{font:inherit;font-size:15px;font-weight:700;cursor:pointer;border:none;border-radius:999px;padding:13px 26px;margin-top:14px;background:var(--accent);color:#fff;}
+  .bigbtn:disabled{opacity:.5;}
+  .msg{margin-top:12px;font-size:14px;font-weight:600;} .msg.ok{color:var(--ok);} .msg.no{color:#dc2626;}
+  .recap{background:var(--accent-soft);border-radius:10px;padding:9px 12px;font-size:14px;margin:4px 0 10px;}
+  .recap .en{display:block;font-size:12.5px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>1–60 정리 <span class="sub">Final review · 점검에서 어려웠던 것 다시 보기</span></h1>
+  <span id="score"></span>
+  <button class="btn" onclick="window.print()">🖨 인쇄</button>
+  <button class="btn" onclick="resetAll()">↺ 초기화</button>
+</div>
+
+<div class="wrap">
+  <a href="index.html" style="display:inline-block;margin-bottom:8px;color:var(--accent);text-decoration:none;font-size:13.5px">← 수업 홈</a>
+  <div class="head">
+    <h2>점검 목표 <span class="en">What we check</span></h2>
+    <p class="lead">종합 점검 ①②③ 수고했어요! 👏 이번에는 세 번의 점검에서 <b>어려웠던 것만</b> 모았어요. 문장은 모두 새 문장이에요.</p>
+    <div class="note">
+      어려웠던 것을 모았으니까 <b>틀려도 괜찮아요.</b> 몇 번 더 보면 익숙해져요.<br>
+      섹션마다 <b>📌 짧은 정리</b>가 있어요. 먼저 읽고 풀어요. 답은 모두 <b>한 칸만</b> 써요.<br>
+      ✎ 띄어쓰기도 채점해요. 한 번에 다 안 해도 돼요. 답은 저장돼요. 다 하면 맨 아래에서 <b>제출</b>해 주세요.
+      <span class="en">(🇬🇧 A final review built from what was hard in check-ups ①–③, grouped by topic with new sentences. Read the 📌 recap first, then fill one blank per item. Submit at the bottom.)</span>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="tag">높임 · 낮춤</span> 어른에게 말하기 <span class="en">L5 · L38</span></h2>
+    <div class="recap">📌 어른이 하는 일 → <b>-(으)시-</b> + 특별한 말 (예: 자다 → <b>주무세요</b> · 말하다 → <b>말씀하세요</b>) · 주어 높임 조사도 있어요 · 내가 어른께 하는 일 → 낮춤 말 (예: 데리고 가다 → <b>모시고 가요</b>)<span class="en">🇬🇧 When an elder does it: -(으)시- or a special honorific word. When I do something for/to an elder: a humble word. The hint gives the plain word.</span></div>
+    <div id="s1"></div>
+  </section>
+  <section>
+    <h2><span class="tag">전하기</span> 들은 말 · 부탁 · 내 생각 <span class="en">L4 · L6 · L47</span></h2>
+    <div class="recap">📌 형용사 <b>-다고</b> (예: 춥다고) · 동사 <b>-ㄴ/는다고</b> (예: 읽는다고) · 명사 <b>-(이)라고</b> (예: 학생이라고) · 시키는 말 <b>-(으)라고</b> (예: 앉으라고) · 나를 위해 해 줘 → <b>-아/어 달라고</b> · 다른 사람을 위해 해 줘 → <b>-아/어 주라고</b> · 내 생각도 같아요: <b>-다고 생각해요</b><span class="en">🇬🇧 Reported speech: adjective -다고, verb -ㄴ/는다고, noun -(이)라고, command -(으)라고. "Do it for me" → -아/어 달라고; "do it for someone else" → -아/어 주라고.</span></div>
+    <div id="s2"></div>
+  </section>
+  <section>
+    <h2><span class="tag">-아/어 주다</span> 고마워요 · 부탁해요 <span class="en">L7 · L40</span></h2>
+    <div class="recap">📌 고마워요 → <b>-아/어 줘서</b> 고마워 (예: 들어 줘서) · 어른께 → <b>-아/어 주셔서</b> 감사합니다 · 공손한 부탁 → <b>-아/어 주시겠어요?</b> (예: 알려 주시겠어요?) · 어른이 나를 위해 → <b>-아/어 주셨어요</b><span class="en">🇬🇧 -아/어 주다 = do something for someone. Thanks: -아/어 줘서 고마워(요) / -아/어 주셔서 감사합니다. Polite request: -아/어 주시겠어요?</span></div>
+    <div id="s3"></div>
+  </section>
+  <section>
+    <h2><span class="tag">일정 · 기간</span> 바꾸기 · 날 세기 · 순서 <span class="en">L8 · L9 · L17</span></h2>
+    <div class="recap">📌 더 빨리 = <b>앞으로</b> 옮겨요 · 더 늦게 = <b>뒤로</b> 옮겨요 · 바뀐 시간에 조사 <b>(으)로</b> (예: 9시로) · 날 세기는 특별한 말 (1일 = <b>하루</b> …) · 달 세기 (1개월 = <b>한 달</b> …) · 어제 · 오늘 · 내일 앞뒤의 날도 이름이 있어요<span class="en">🇬🇧 Moving a schedule earlier vs. later uses two different verbs. Days have their own native counting words (하루 = 1 day…). Numbers in the hint tell you how many.</span></div>
+    <div id="s4"></div>
+  </section>
+  <section>
+    <h2><span class="tag">이동</span> 인사 · 갔다가 · 들르다 <span class="en">L10 · L11</span></h2>
+    <div class="recap">📌 집을 나갈 때 · 돌아왔을 때 하는 인사가 따로 있어요 (높임: <b>-습니다</b>) · A에 <b>-았/었다가</b> B (예: 나<b>갔다가</b> 들어왔어요) · 가는 길에 잠깐 = <b>들르다</b> (르: 들르 + 어 → 들러)<span class="en">🇬🇧 Leaving/coming home greetings · -았/었다가 = went somewhere and then (came back / went on) · 들르다 = drop by on the way (르 → 러).</span></div>
+    <div id="s5"></div>
+  </section>
+  <section>
+    <h2><span class="tag">만약 · 목표</span> -다면 · -았/었다면 · -(으)려면 <span class="en">L48 · L55</span></h2>
+    <div class="recap">📌 만약 + 지금/앞으로 상상: 동사 <b>-ㄴ/는다면</b> (예: 당첨된다면) · 형용사·있다 <b>-다면</b> (예: 크다면) · 만약 + 지난 일 상상: <b>-았/었다면</b> (예: 일찍 잤다면) · 목표 <b>-(으)려면</b> (예: 늦지 않으려면)<span class="en">🇬🇧 If (imagining now/future): verb -ㄴ/는다면, adjective -다면 · If I had (past): -았/었다면 · In order to (goal): -(으)려면.</span></div>
+    <div id="s6"></div>
+  </section>
+  <section>
+    <h2><span class="tag">안부</span> 안부를 묻다 · 전하다 <span class="en">L38 · L39</span></h2>
+    <div class="recap">📌 <b>안부</b> = 그 사람이 잘 지내는지, 건강한지 (how someone is doing) · 어른께 “잘 지내셨어요?” “건강하세요?” = 안부를 <b>묻는</b> 말 · 못 만나는 사람에게 “제가 잘 지낸다고 말해 주세요” = 안부를 <b>전하는</b> 말 · 예: 그분께 제 안부 좀 전해 주세요.<span class="en">🇬🇧 안부 = how someone is doing. 안부를 묻다 = ask how someone is. 안부를 전하다 = pass on greetings. “안부 전해 주세요” = say hi for me.</span></div>
+    <div id="sA"></div>
+  </section>
+  <section class="hot">
+    <h2><span class="tag hot">짝</span> 헷갈리는 짝 <span class="en">돼/되 · ㅔ/ㅐ · 형용사 + 거</span></h2>
+    <div class="recap">📌 <b>돼 = 되어</b> → “되어”로 바꿔서 말이 되면 <b>돼</b>, 안 되면 <b>되</b> (예: 되어서 → 돼서 · 되고 → 되고) · “에이” 소리는 <b>ㅔ</b> (예: 메일) · 형용사 + 거 = <b>-(으)ㄴ 거</b> (예: 작은 거)<span class="en">🇬🇧 돼 is short for 되어: if 되어 fits, write 돼; otherwise 되. Pick one from [ ] and write it exactly.</span></div>
+    <div id="sP"></div>
+  </section>
+
+  <section>
+    <h2><span class="tag">단어</span> 보기에서 고르기 <span class="en">Words from L1–60</span></h2>
+    <p class="lead">뜻(영어 + 쉬운 한국어)을 보고 보기에서 골라 <b>그대로</b> 쓰세요. 보기 하나는 안 써요.</p>
+    <div class="exbox">보기: <b>꾸준히</b> · <b>외식</b> · <b>줄거리</b> · <b>껴요</b> · <b>칠면조</b> · <b>흉내</b> · <b>회원증</b> · <b>의존하지</b> · <b>환절기</b> · <b>실력</b> · <b>환불</b></div>
+    <div id="sW"></div>
+  </section>
+
+  <div class="submitbox">
+    <label for="name">이름 <span style="font-weight:400;color:var(--muted)">Name</span></label>
+    <input id="name" value="" placeholder="이름">
+    <div><button class="bigbtn" id="submitBtn" onclick="submitTest()">✅ 제출하기</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <footer>1–60 정리 · 종합 점검 ①②③ 다음</footer>
+</div>
+
+<script>
+function norm(s){ return s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.?!]+$/,""); }
+const API_BASE="https://korean.songfamily.work";
+const SECS=[["s1", [["L5 · 이/가 · 높임", "사장님", "께서", " 직접 전화하셨어요."], ["L5 · 나이 · 높임", "옆집 할머니는 ", "연세", "가 아흔이세요."], ["L5 · 먹다 · 엄마가 · 이미", "엄마, 점심 ", "드셨어요|잡수셨어요", "?"], ["L5 · 있다 · 팀장님이 · 지금", "팀장님은 지금 사무실에 ", "계세요|계십니다|계셔요", "."], ["L38 · 주다 · 내가 엄마께 · 이미", "어버이날에 엄마께 꽃을 ", "드렸어요", "."], ["L38 · 보다 · 내가 팀장님을 · 앞으로", "팀장님, 내일 아침에 ", "뵐게요|봬요|뵙겠습니다", "."], ["L38 · 말하다 · 내가 팀장님께 · 앞으로 약속", "그 일은 제가 팀장님께 ", "말씀드릴게요|말씀드리겠습니다|말씀 드릴게요", "."]]], ["s2", [["L4 · 비싸다 · 형용사", "친구가 그 식당은 좀 ", "비싸다고", " 했어요."], ["L4 · 오다 · 동사 · 내일 일", "뉴스에서 내일 비가 ", "온다고", " 했어요."], ["L4 · 건축가 · 명사", "그분은 자기가 ", "건축가라고", " 했어요."], ["L6 · 자다 · 시키는 말", "엄마가 오늘은 일찍 ", "자라고", " 하셨어요."], ["L6 · 돕다 · 나를 위해", "동료에게 도면 검토를 ", "도와 달라고|도와달라고", " 부탁했어요."], ["L6 · 돕다 · 형이 나를 (엄마가 형에게)", "엄마가 형한테 제 숙제를 ", "도와주라고|도와 주라고", " 하셨어요."], ["L47 · 어렵다 · 형용사 · 내 생각", "저는 한국어 발음이 ", "어렵다고", " 생각해요."], ["L47 · 돕다 · 동사 · 지금 · 내 생각", "저는 인공지능이 일을 많이 ", "돕는다고|도와준다고", " 생각해요."]]], ["s3", [["L40 · 기다리다 · 친구에게 thank you", "오래 ", "기다려 줘서|기다려줘서", " 고마워."], ["L40 · 돕다 · 팀장님께 thank you", "팀장님, 많이 ", "도와주셔서|도와 주셔서", " 감사합니다."], ["L7 · 보내다 · 공손한 부탁", "이 도면을 메일로 ", "보내 주시겠어요|보내주시겠어요", "?"], ["L7 · 말하다 · 공손한 부탁", "죄송하지만 좀 천천히 ", "말해 주시겠어요|말해주시겠어요|말씀해 주시겠어요|말씀해주시겠어요", "?"], ["사다 · 엄마가 나를 위해 · 이미", "엄마가 새 신발을 ", "사 주셨어요|사주셨어요", "."], ["빌리다 · 형에게 부탁 · 반말", "형, 펜 좀 ", "빌려줘|빌려 줘", "."]]], ["s4", [["L8 · 더 빨리 · 이미", "회의를 3시에서 1시로 ", "당겼어요|앞당겼어요", "."], ["L8 · 더 늦게 · 이미", "비가 와서 현장 점검을 다음 주로 ", "미뤘어요", "."], ["L8 · 로 / 으로 · 바뀐 시간", "약속 시간을 5시", "로", " 바꿨어요."], ["L9 · 2일", "출장은 ", "이틀", " 동안이에요."], ["L9 · 10일", "", "열흘", " 동안 휴가를 다녀왔어요."], ["L9 · 3개월", "클라리넷 수업은 ", "석 달|세 달", " 동안 해요."], ["L9 · 오늘 + 2일", "시험은 내일이 아니라 ", "모레", "예요."], ["L9 · 오늘 − 2일", "", "그저께|그제", " 형이랑 영화를 봤어요."], ["L17 · 순서 · next", "먼저 양파를 썰어요. ", "그다음에|그 다음에|그다음", " 고기를 볶아요."]]], ["s5", [["L10 · 집을 나갈 때 엄마께 인사", "엄마, 회사 ", "다녀오겠습니다|다녀올게요", "!"], ["L10 · 집에 돌아왔을 때 인사", "엄마, ", "다녀왔습니다|다녀왔어요", "!"], ["L11 · 가다 · 가서 다시 돌아옴 · 이미", "점심에 우체국에 ", "갔다가", " 다시 사무실에 왔어요."], ["L11 · 들르다 · 가는 길에 잠깐 · 이미", "퇴근길에 마트에 ", "들렀다가", " 집에 갔어요."], ["L11 · 들르다 · 가는 길에 잠깐 · 앞으로", "집에 가는 길에 빵집에 ", "들를게요|들를 거예요", "."]]], ["s6", [["L48 · 이기다 · 만약 · 동사", "만약 블루제이스가 오늘 ", "이긴다면", " 형이랑 치킨을 먹을 거예요."], ["L48 · 있다 · 만약", "만약 시간이 더 ", "있다면", " 정원을 더 크게 가꿀 거예요."], ["L48 · 알다 · 만약 · 지난 일", "만약 그 사실을 미리 ", "알았다면", " 다르게 했을 거예요."], ["L48 · 사다 · 만약 · 지난 일", "만약 작년에 그 주식을 ", "샀다면", " 지금 돈을 많이 벌었을 거예요."], ["L55 · 되다 · 목표", "좋은 엔지니어가 ", "되려면", " 경험이 많이 필요해요."], ["L55 · 합격하다 · 목표", "시험에 ", "합격하려면", " 매일 공부해야 해요."]]], ["sA", [["how someone is doing", "고등학교 선생님이 제 ", "안부", "를 물어보셨어요."], ["전하다 · 이미", "예전 팀장님을 만나서 동료들 안부를 ", "전했어요|전해 드렸어요|전해드렸어요", "."], ["묻다 · 친구가 · 이미", "친구가 전화해서 형 안부를 ", "물어봤어요|물었어요|물어 봤어요", "."], ["잘 지내다 · 오랜만에 만난 어른 · 그동안", "선생님, 그동안 잘 ", "지내셨어요", "?"]]], ["sP", [["돼요 / 되요", "이제 집에 가도 ", "돼요", "?"], ["되면 / 돼면", "봄이 ", "되면", " 꽃을 심을 거예요."], ["됐어요 / 됬어요", "회의 시간이 바뀌게 ", "됐어요", "."], ["게임 / 개임", "주말에 형이랑 ", "게임", "을 했어요."], ["큰 거 / 크는 거 · 형용사 + 거", "이것보다 더 ", "큰 거", " 있어요?"]]], ["sW", [["membership card · 회원이라고 보여 주는 카드", "헬스장 ", "회원증", "을 잃어버렸어요."], ["plot · 이야기의 중요한 내용", "그 드라마 ", "줄거리", "를 짧게 말해 주세요."], ["refund · 산 물건을 돌려주고 돈을 다시 받아요", "신발이 작아서 ", "환불", "을 받았어요."], ["tight · 옷이 작아서 몸에 꽉 붙어요", "바지가 작아서 좀 ", "껴요", "."], ["skill level · 얼마나 잘하는지", "요즘 클라리넷 ", "실력", "이 조금 늘었어요."], ["imitate · 다른 사람처럼 똑같이 해요", "형이 아나운서 목소리를 ", "흉내", " 냈어요."], ["change of seasons · 계절이 바뀌는 때", "", "환절기", "라서 아침저녁으로 추워요."], ["steadily · 쉬지 않고 계속", "운동은 ", "꾸준히", " 하는 게 중요해요."], ["rely on · 혼자 하지 않고 기대요", "계산기에만 ", "의존하지", " 말고 직접 계산해 보세요."], ["eating out · 집 밖에서 밥을 먹어요", "오늘은 엄마 생신이라서 ", "외식", "하기로 했어요."]]]];
+function el(id){return document.getElementById(id);}
+const IN='<input readonly onfocus="this.removeAttribute(\'readonly\')" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false"';
+function esc(s){return s.replace(/"/g,"&quot;");}
+SECS.forEach(([cid,arr])=>arr.forEach((r,i)=>{
+  const k=cid+"_"+i, q=(r[0].split(" · ")[0].match(/^L\d+/)?r[0].split(" · ")[0]:cid.replace("s",""))+"-"+(i+1)+" "+r[2].split("|")[0];
+  el(cid).insertAdjacentHTML("beforeend",
+    `<div class="drill"><div class="row"><span class="num">${i+1}.</span><span class="lbl">[${r[0]}]</span>
+     <span class="ko">${r[1]}</span>${IN} class="ans mid" data-type="exact" data-ans="${esc(r[2])}" data-k="${k}" data-q="${esc(q)}">
+     <span class="ko">${r[3]}</span><span class="fb" id="fb_${k}"></span></div></div>`);
+}));
+const KEY="checkup_final_0160_v1";
+const store=JSON.parse(localStorage.getItem(KEY)||"{}");
+function check(elm){
+  const v=elm.value.trim(), fb=document.getElementById("fb_"+elm.dataset.k);
+  store[elm.dataset.k]=v; try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
+  if(!fb) return;
+  if(v===""){ fb.textContent=""; fb.className="fb"; updateScore(); return; }
+  const ok = elm.dataset.ans.split("|").some(a=>norm(v)===norm(a));
+  fb.textContent = ok?"✓":"✗"; fb.className="fb "+(ok?"ok":"no");
+  updateScore();
+}
+function scored(){
+  let total=0,ok=0,done=0;
+  document.querySelectorAll("[data-type]").forEach(e=>{ total++; const fb=document.getElementById("fb_"+e.dataset.k); if(e.value.trim()!==""){done++; if(fb&&fb.classList.contains("ok"))ok++;} });
+  return {total,ok,done};
+}
+function updateScore(){
+  const {ok,done}=scored();
+  el("score").textContent = done? `정답 ${ok} / 푼 ${done}` : "";
+}
+function resetAll(){
+  if(!confirm("답을 모두 지울까요?")) return;
+  try{localStorage.removeItem(KEY);}catch(e){} for(const k in store) delete store[k];
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.value=""; const fb=document.getElementById("fb_"+e.dataset.k); if(fb){fb.textContent="";fb.className="fb";} });
+  el("score").textContent="";
+}
+async function submitTest(){
+  const name=el("name").value.trim(), msg=el("msg"), btn=el("submitBtn");
+  const {total,ok}=scored();
+  const payload={ "점수": `정답 ${ok} / 총 ${total}` };
+  document.querySelectorAll("[data-k]").forEach(e=>{ payload[e.dataset.q||e.dataset.k]=e.value.trim(); });
+  btn.disabled=true; msg.className="msg"; msg.textContent="제출 중…";
+  try{
+    const res=await fetch(API_BASE+"/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ kind:"assessment", title:"1–60 정리", learner_name:name||null, payload })});
+    if(res.ok){ msg.className="msg ok"; msg.textContent=`✅ 제출됐어요! (${payload["점수"]})`; }
+    else { msg.className="msg no"; msg.textContent="제출 실패: "+res.status; }
+  }catch(e){ msg.className="msg no"; msg.textContent="오류: "+e; }
+  btn.disabled=false;
+}
+document.addEventListener("input",e=>{ if(e.target.dataset.k) check(e.target); });
+document.querySelectorAll("[data-k]").forEach(e=>{ if(store[e.dataset.k]!==undefined){ e.value=store[e.dataset.k]; check(e);} });
+updateScore();
+</script>
+</body>
+</html>
